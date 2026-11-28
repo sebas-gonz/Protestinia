@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LA PROTESTINIA — Hecha por la gente. Para mover la calle.</title>
+  <title>LA PROTESTINIA v2.0 — Hecha por la gente. Para mover la calle.</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Anton (Afiche/Protesta), Space Mono (Etiquetas/Datos), Public Sans (Lectura) -->
@@ -27,7 +27,7 @@
               redHover: '#B81F1F',
               cream: '#F3EFE6',
               creamDark: '#E5DEC9',
-              muted: '#9E9A90',
+              muted: '#B5B0A4',
               yellow: '#EAB308'
             }
           },
@@ -42,11 +42,101 @@
   </script>
 
   <style>
+    /* ============================================================
+       VARIABLES DE TEMA (MEJORA 1: MODO OSCURO Y MODO CLARO)
+       ============================================================ */
+    :root {
+      --bg-body: #0F0F0F;
+      --bg-panel: #161616;
+      --bg-panel-deep: #121212;
+      --bg-card: #1A1A1A;
+      --bg-card-alt: #1F1F1F;
+      --bg-input: #121212;
+      --bg-header: #141414;
+      --bg-msg-other: #1E1E1E;
+      --bg-msg-self: #291616;
+      --bg-pinned: #231515;
+      --bg-pinned-priv: #1F1A14;
+      --bg-callout: #1E1414;
+      --border-main: #323232;
+      --border-soft: rgba(255, 255, 255, 0.14);
+      --text-main: #F5F2EB;
+      --text-muted: #B8B3A7;
+      --shadow-hard: #050505;
+      --accent-yellow: #FACC15;
+
+      /* Variables Cartográficas de Alto Contraste (MEJORA 5) */
+      --map-bg: #1E252D;
+      --map-grid: rgba(255, 255, 255, 0.06);
+      --map-block: #2A333E;
+      --map-block-stroke: #3C4957;
+      --map-river: #1E4B63;
+      --map-river-dash: #4DA3CE;
+      --map-river-text: #7DD3FC;
+      --map-park: #1F452E;
+      --map-park-stroke: #3B7A54;
+      --map-park-text: #86EFAC;
+      --map-road: #3A4450;
+      --map-road-main: #526070;
+      --map-label-text: #F8FAFC;
+      --map-label-halo: #0F172A;
+      --map-label-sub: #CBD5E1;
+      --map-route-casing: #FFFFFF;
+      --map-float-bg: rgba(15, 20, 26, 0.96);
+      --map-float-text: #FFFFFF;
+    }
+
+    body.light-mode {
+      --bg-body: #F3F1EB;
+      --bg-panel: #FFFFFF;
+      --bg-panel-deep: #EAE6DC;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F6F4EE;
+      --bg-input: #FFFFFF;
+      --bg-header: #FFFFFF;
+      --bg-msg-other: #F8F7F4;
+      --bg-msg-self: #FEF2F2;
+      --bg-pinned: #FEE2E2;
+      --bg-pinned-priv: #FEF9C3;
+      --bg-callout: #FFF5F5;
+      --border-main: #CBD5E1;
+      --border-soft: rgba(15, 23, 42, 0.14);
+      --text-main: #111827;
+      --text-muted: #475569;
+      --shadow-hard: #1E293B;
+      --accent-yellow: #B45309;
+
+      /* Variables Cartográficas Modo Claro (MEJORA 5) */
+      --map-bg: #E9EFF5;
+      --map-grid: rgba(15, 23, 42, 0.06);
+      --map-block: #D6E0EA;
+      --map-block-stroke: #B8C7D6;
+      --map-river: #60A5FA;
+      --map-river-dash: #1D4ED8;
+      --map-river-text: #1E3A8A;
+      --map-park: #BBF7D0;
+      --map-park-stroke: #22C55E;
+      --map-park-text: #14532D;
+      --map-road: #94A3B8;
+      --map-road-main: #64748B;
+      --map-label-text: #0F172A;
+      --map-label-halo: #FFFFFF;
+      --map-label-sub: #1E293B;
+      --map-route-casing: #FFFFFF;
+      --map-float-bg: rgba(255, 255, 255, 0.97);
+      --map-float-text: #0F172A;
+    }
+
+    html {
+      font-size: 16.5px; /* Mayor legibilidad base (testeo 45+ años) */
+    }
+
     body {
-      background-color: #0F0F0F;
-      color: #F3EFE6;
+      background-color: var(--bg-body);
+      color: var(--text-main);
       font-family: 'Public Sans', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Brutalist / Street Poster Styles */
@@ -54,7 +144,7 @@
       font-family: 'Anton', sans-serif;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      line-height: 1.05;
+      line-height: 1.06;
     }
 
     .mono-tag {
@@ -63,9 +153,9 @@
     }
 
     .brutal-card {
-      background-color: #1A1A1A;
-      border: 2px solid #2E2E2E;
-      box-shadow: 4px 4px 0px #080808;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-main);
+      box-shadow: 4px 4px 0px var(--shadow-hard);
       transition: all 0.15s ease;
     }
 
@@ -76,94 +166,247 @@
     }
 
     .brutal-card-static {
-      background-color: #1A1A1A;
-      border: 2px solid #2E2E2E;
-      box-shadow: 4px 4px 0px #080808;
-    }
-
-    .brutal-cream-card {
-      background-color: #F3EFE6;
-      color: #111111;
-      border: 2px solid #111111;
-      box-shadow: 4px 4px 0px #D92B2B;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-main);
+      box-shadow: 4px 4px 0px var(--shadow-hard);
     }
 
     .brutal-btn-red {
       background-color: #D92B2B;
-      color: #FFFFFF;
+      color: #FFFFFF !important;
       border: 2px solid #F3EFE6;
-      box-shadow: 3px 3px 0px #000000;
+      box-shadow: 3px 3px 0px var(--shadow-hard);
       font-weight: 800;
       text-transform: uppercase;
       transition: all 0.12s ease;
     }
-
-    .brutal-btn-red:hover {
-      background-color: #F33535;
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #000000;
+    body.light-mode .brutal-btn-red {
+      border-color: #111827;
     }
-
+    .brutal-btn-red:hover {
+      background-color: #EF2E2E;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--shadow-hard);
+    }
     .brutal-btn-red:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #000000;
+      box-shadow: 1px 1px 0px var(--shadow-hard);
     }
 
     .brutal-btn-dark {
-      background-color: #222222;
-      color: #F3EFE6;
-      border: 2px solid #555555;
-      box-shadow: 3px 3px 0px #000000;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 2px solid var(--border-main);
+      box-shadow: 3px 3px 0px var(--shadow-hard);
       font-weight: 700;
       text-transform: uppercase;
       transition: all 0.12s ease;
     }
-
     .brutal-btn-dark:hover {
-      border-color: #F3EFE6;
-      background-color: #2C2C2C;
+      border-color: #D92B2B;
+      transform: translate(-1px, -1px);
+    }
+
+    /* MEJORA 3: Botón Fijo de Alto Contraste "Volver Atrás" */
+    .brutal-btn-back {
+      background-color: #F3EFE6;
+      color: #111111 !important;
+      border: 2px solid #D92B2B;
+      box-shadow: 3px 3px 0px #D92B2B;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: all 0.12s ease;
+    }
+    .brutal-btn-back:hover {
+      background-color: #D92B2B;
+      color: #FFFFFF !important;
+      border-color: #FFFFFF;
+      transform: translate(-1px, -1px);
+    }
+    body.light-mode .brutal-btn-back {
+      background-color: #111827;
+      color: #FFFFFF !important;
+      border-color: #D92B2B;
+      box-shadow: 3px 3px 0px #D92B2B;
+    }
+    body.light-mode .brutal-btn-back:hover {
+      background-color: #D92B2B;
+      border-color: #111827;
+    }
+
+    /* MEJORA 4: Botón Destacado de Subgrupos Privados */
+    .subgroup-cta-btn {
+      background: linear-gradient(135deg, #D92B2B 0%, #B91C1C 100%);
+      color: #FFFFFF !important;
+      border: 3px solid #FACC15;
+      box-shadow: 4px 4px 0px var(--shadow-hard);
+      transition: all 0.15s ease;
+    }
+    .subgroup-cta-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px var(--shadow-hard);
+      filter: brightness(1.07);
+    }
+
+    /* MEJORA 2: Colores distintivos por categoría de convocatoria */
+    .cat-vivienda {
+      background-color: rgba(234, 88, 12, 0.22);
+      color: #FDBA74;
+      border: 2px solid #F97316;
+    }
+    body.light-mode .cat-vivienda {
+      background-color: #FFEDD5;
+      color: #9A3412;
+      border-color: #EA580C;
+    }
+
+    .cat-educacion {
+      background-color: rgba(37, 99, 235, 0.24);
+      color: #93C5FD;
+      border: 2px solid #3B82F6;
+    }
+    body.light-mode .cat-educacion {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border-color: #2563EB;
+    }
+
+    .cat-medioambiente {
+      background-color: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+      border: 2px solid #10B981;
+    }
+    body.light-mode .cat-medioambiente {
+      background-color: #D1FAE5;
+      color: #065F46;
+      border-color: #059669;
+    }
+
+    .cat-derechos {
+      background-color: rgba(147, 51, 234, 0.24);
+      color: #D8B4FE;
+      border: 2px solid #A855F7;
+    }
+    body.light-mode .cat-derechos {
+      background-color: #F3E8FF;
+      color: #6B21A8;
+      border-color: #9333EA;
+    }
+
+    .cat-movilidad {
+      background-color: rgba(6, 182, 212, 0.22);
+      color: #67E8F9;
+      border: 2px solid #06B6D4;
+    }
+    body.light-mode .cat-movilidad {
+      background-color: #CFFAFE;
+      color: #155E75;
+      border-color: #0891B2;
     }
 
     /* Active Sidebar Item */
+    .nav-item {
+      color: var(--text-main);
+    }
+    .nav-item:hover {
+      background-color: rgba(217, 43, 43, 0.12);
+    }
     .nav-item.active {
       background-color: #D92B2B;
-      color: #FFFFFF;
-      border-left: 4px solid #F3EFE6;
+      color: #FFFFFF !important;
+      border-left: 5px solid #FACC15;
       font-weight: 800;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    /* Light-mode overrides for semantic surfaces & text */
+    .theme-panel { background-color: var(--bg-panel); border-color: var(--border-main); }
+    .theme-panel-deep { background-color: var(--bg-panel-deep); border-color: var(--border-main); }
+    .theme-header { background-color: var(--bg-header); border-color: var(--border-main); }
+    .theme-bg { background-color: var(--bg-body); }
+    .theme-card-alt { background-color: var(--bg-card-alt); border-color: var(--border-main); }
+    .theme-input { background-color: var(--bg-input); border-color: var(--border-main); color: var(--text-main); }
+    .theme-callout { background-color: var(--bg-callout); }
+    .theme-pinned { background-color: var(--bg-pinned); }
+    .theme-pinned-priv { background-color: var(--bg-pinned-priv); }
+    .theme-msg-other { background-color: var(--bg-msg-other); border-color: var(--border-main); }
+    .theme-msg-self { background-color: var(--bg-msg-self); }
+    .theme-text { color: var(--text-main); }
+    .theme-muted { color: var(--text-muted); }
+    .theme-border { border-color: var(--border-main); }
+    .theme-divider { border-color: var(--border-soft); }
+
+    body.light-mode .text-protest-cream { color: #111827 !important; }
+    body.light-mode .text-protest-muted { color: #475569 !important; }
+    body.light-mode .text-protest-yellow { color: #B45309 !important; }
+    body.light-mode .text-green-400 { color: #15803D !important; }
+    body.light-mode .hero-gradient {
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 100%) !important;
     }
-    ::-webkit-scrollbar-track {
-      background: #121212;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #333333;
-      border: 1px solid #D92B2B;
+    .hero-gradient {
+      background: linear-gradient(135deg, #211414 0%, #151515 100%);
     }
 
-    /* Map Grid Background Pattern */
+    /* Map Grid Background & High-Contrast Cartography (MEJORA 5) */
     .street-map-bg {
-      background-color: #141414;
-      background-image: 
-        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
+      background-color: var(--map-bg);
+      background-image:
+        linear-gradient(to right, var(--map-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--map-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      transition: background-color 0.2s ease;
     }
 
-    /* Subtle noise texture overlay */
-    .stencil-stamp {
-      border: 2px dashed #D92B2B;
-      background: rgba(217, 43, 43, 0.1);
+    .map-label {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      fill: var(--map-label-text);
+      paint-order: stroke;
+      stroke: var(--map-label-halo);
+      stroke-width: 4px;
+      stroke-linejoin: round;
     }
+
+    .map-label-park {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      fill: var(--map-park-text);
+      paint-order: stroke;
+      stroke: var(--map-label-halo);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .map-label-river {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      fill: var(--map-river-text);
+      paint-order: stroke;
+      stroke: var(--map-label-halo);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .map-float-card {
+      background-color: var(--map-float-bg);
+      color: var(--map-float-text);
+    }
+
+    /* Filter chips active state */
+    .cat-filter-btn {
+      transition: all 0.15s ease;
+    }
+    .cat-filter-btn.active-filter {
+      outline: 2px solid #FACC15;
+      transform: translateY(-1px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel-deep); }
+    ::-webkit-scrollbar-thumb { background: #525252; border: 1px solid #D92B2B; }
 
     /* View fade animation */
-    .view-section {
-      animation: fadeIn 0.2s ease-out;
-    }
+    .view-section { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -175,21 +418,21 @@
   <!-- ==========================================
        BARRA LATERAL IZQUIERDA (FIJA EN DESKTOP)
        ========================================== -->
-  <aside class="w-full md:w-64 lg:w-72 bg-protest-panel border-b-2 md:border-b-0 md:border-r-2 border-protest-border flex flex-col justify-between shrink-0 md:h-screen md:sticky md:top-0 z-30">
+  <aside class="w-full md:w-64 lg:w-72 theme-panel border-b-2 md:border-b-0 md:border-r-2 flex flex-col justify-between shrink-0 md:h-screen md:sticky md:top-0 z-30">
     
     <!-- Parte Superior: Logo + Navegación -->
     <div>
       <!-- Brand / Afiche Header -->
-      <div class="p-5 border-b-2 border-protest-border bg-[#121212]">
+      <div class="p-5 border-b-2 theme-panel-deep">
         <div class="flex items-center justify-between">
           <div class="cursor-pointer" onclick="switchView('inicio')">
             <span class="inline-block bg-protest-red text-white text-[10px] mono-tag font-bold px-2 py-0.5 mb-1 border border-white/30">
-              <i class="fa-solid fa-bullhorn mr-1"></i> PLATAFORMA POPULAR
+              <i class="fa-solid fa-bullhorn mr-1"></i> PLATAFORMA POPULAR · v2.0
             </span>
-            <h1 class="poster-title text-3xl lg:text-4xl tracking-wider text-protest-cream">
+            <h1 class="poster-title text-3xl lg:text-4xl tracking-wider theme-text">
               LA <span class="text-protest-red">PROTESTINIA</span>
             </h1>
-            <p class="mono-tag text-[11px] text-protest-muted mt-1 leading-tight font-bold">
+            <p class="mono-tag text-[11px] theme-muted mt-1 leading-tight font-bold">
               HECHA POR LA GENTE.<br/>PARA MOVER LA CALLE.
             </p>
           </div>
@@ -198,30 +441,30 @@
 
       <!-- Menú de Navegación Principal -->
       <nav class="p-3 space-y-1.5" aria-label="Navegación Principal">
-        <button onclick="switchView('inicio')" id="nav-inicio" class="nav-item active w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors hover:bg-white/5">
+        <button onclick="switchView('inicio')" id="nav-inicio" class="nav-item active w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-house-chimney w-4 text-center"></i>
             <span>Inicio</span>
           </span>
         </button>
 
-        <button onclick="switchView('detalle')" id="nav-detalle" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors hover:bg-white/5">
+        <button onclick="switchView('detalle')" id="nav-detalle" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-bullhorn w-4 text-center"></i>
             <span>Convocatorias</span>
           </span>
-          <span class="mono-tag text-xs bg-[#2A2A2A] text-protest-cream px-2 py-0.5 border border-white/20 font-bold">12</span>
+          <span class="mono-tag text-xs theme-card-alt theme-text px-2 py-0.5 border font-bold">12</span>
         </button>
 
-        <button onclick="switchView('mismarchas')" id="nav-mismarchas" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors hover:bg-white/5">
+        <button onclick="switchView('mismarchas')" id="nav-mismarchas" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-fist-raised w-4 text-center"></i>
             <span>Mis Marchas</span>
           </span>
-          <span id="badge-mismarchas" class="mono-tag text-xs bg-[#2A2A2A] text-protest-cream px-2 py-0.5 border border-white/20 font-bold">4</span>
+          <span id="badge-mismarchas" class="mono-tag text-xs theme-card-alt theme-text px-2 py-0.5 border font-bold">4</span>
         </button>
 
-        <button onclick="switchView('chatgrupal')" id="nav-chatgrupal" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors hover:bg-white/5">
+        <button onclick="switchView('chatgrupal')" id="nav-chatgrupal" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-comments w-4 text-center"></i>
             <span>Chats</span>
@@ -229,49 +472,55 @@
           <span class="mono-tag text-xs bg-protest-red text-white px-2 py-0.5 border border-white/30 font-bold">3</span>
         </button>
 
-        <button onclick="openAuthModal()" id="nav-autorizaciones" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors hover:bg-white/5">
+        <!-- Acceso directo también desde menú lateral a Subgrupos Privados (MEJORA 4) -->
+        <button onclick="switchView('chatprivado')" id="nav-chatprivado" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
+          <span class="flex items-center gap-3">
+            <i class="fa-solid fa-lock w-4 text-center text-protest-yellow"></i>
+            <span>Subgrupos Privados</span>
+          </span>
+          <span class="mono-tag text-[10px] bg-yellow-500 text-black px-1.5 py-0.5 font-bold">18</span>
+        </button>
+
+        <button onclick="openAuthModal()" id="nav-autorizaciones" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-left text-sm rounded-none transition-colors">
           <span class="flex items-center gap-3">
             <i class="fa-solid fa-file-shield w-4 text-center"></i>
             <span>Autorizaciones</span>
           </span>
-          <span class="mono-tag text-xs bg-[#2A2A2A] text-protest-cream px-2 py-0.5 border border-white/20 font-bold">2</span>
+          <span class="mono-tag text-xs theme-card-alt theme-text px-2 py-0.5 border font-bold">2</span>
         </button>
       </nav>
 
-      <!-- Afiche Callejero Lateral: "Nadie cambia la ciudad en solitario" -->
-      <div class="mx-3 my-3 p-3.5 bg-[#1E1414] border-2 border-protest-red shadow-[3px_3px_0px_#000]">
-        <p class="poster-title text-lg text-protest-cream leading-tight">
+      <!-- Afiche Callejero Lateral -->
+      <div class="mx-3 my-2.5 p-3.5 theme-callout border-2 border-protest-red shadow-[3px_3px_0px_#000]">
+        <p class="poster-title text-lg theme-text leading-tight">
           NADIE CAMBIA LA CIUDAD EN SOLITARIO.
         </p>
-        <p class="text-xs text-protest-muted mt-1 leading-snug">
+        <p class="text-xs theme-muted mt-1 leading-snug">
           Trae a tu gente. Hagamos ruido juntos.
         </p>
-        <button onclick="showToast('Enlace de invitación copiado al portapapeles: laprotestinia.cl/sumate')" class="mt-3 w-full brutal-btn-red py-1.5 px-2 text-xs flex items-center justify-center gap-1.5">
+        <button onclick="showToast('Enlace de invitación copiado al portapapeles: laprotestinia.cl/sumate')" class="mt-2.5 w-full brutal-btn-red py-1.5 px-2 text-xs flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-share-nodes"></i> Invitar a la comunidad
-        </button>
-        <button onclick="showToast('Guía comunitaria y soporte legal abierto')" class="mt-2 w-full text-left mono-tag text-[11px] text-protest-muted hover:text-white underline">
-          ¿Necesitas una mano?
         </button>
       </div>
     </div>
 
     <!-- Parte Inferior: Perfil de Usuario + Lema -->
-    <div class="p-3.5 border-t-2 border-protest-border bg-[#111111]">
+    <div class="p-3.5 border-t-2 theme-panel-deep">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-protest-red border-2 border-protest-cream flex items-center justify-center font-bold mono-tag text-white shrink-0">
+        <div class="w-10 h-10 bg-protest-red border-2 border-white flex items-center justify-center font-bold mono-tag text-white shrink-0">
           CM
         </div>
         <div class="overflow-hidden">
-          <p class="font-bold text-sm text-protest-cream truncate">Camila Morales</p>
-          <span class="inline-block mono-tag text-[10px] bg-[#252525] text-protest-red px-1.5 py-0.5 border border-protest-red/40 font-bold">
+          <p class="font-bold text-sm theme-text truncate">Camila Morales</p>
+          <span class="inline-block mono-tag text-[10px] theme-card-alt text-protest-red px-1.5 py-0.5 border border-protest-red/50 font-bold">
             UNA MÁS EN LA CALLE
           </span>
         </div>
       </div>
-      <div class="mt-3 pt-2.5 border-t border-white/10">
-        <p class="mono-tag text-[10px] text-protest-muted uppercase leading-tight">
+      <div class="mt-2.5 pt-2 border-t theme-divider">
+        <p class="mono-tag text-[10px] theme-muted uppercase leading-tight">
           ESTO NO ES UN FEED.<br/>
-          <span class="text-protest-cream font-bold">ES UNA CIUDAD PONIÉNDOSE DE PIE.</span>
+          <span class="theme-text font-bold">ES UNA CIUDAD PONIÉNDOSE DE PIE.</span>
         </p>
       </div>
     </div>
@@ -280,31 +529,51 @@
   <!-- ==========================================
        CONTENIDO PRINCIPAL (5 VISTAS INTERACTIVAS)
        ========================================== -->
-  <div class="flex-1 flex flex-col min-w-0 bg-protest-bg">
+  <div class="flex-1 flex flex-col min-w-0 theme-bg">
 
-    <!-- Barra Superior Común (Breadcrumbs + Buscador + Ciudad) -->
-    <header class="bg-[#141414] border-b-2 border-protest-border px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 bg-protest-red inline-block"></span>
-        <span id="top-breadcrumb" class="mono-tag text-xs font-bold tracking-wider text-protest-muted uppercase">
-          MI COMUNIDAD / <span class="text-protest-cream">INICIO</span>
-        </span>
+    <!-- Barra Superior Común FIJA (MEJORA 1: Selector Modo Claro + MEJORA 3: Botón Fijo Volver Atrás) -->
+    <header class="theme-header border-b-2 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- MEJORA 3: Botón Fijo "Volver atrás" visible en todas las vistas internas -->
+        <button id="fixed-back-btn" onclick="goBack()" class="hidden brutal-btn-back px-3 py-1.5 text-xs mono-tag items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>VOLVER ATRÁS</span>
+        </button>
+        <button id="fixed-home-btn" onclick="switchView('inicio')" title="Ir directo al inicio" class="hidden brutal-btn-dark px-2.5 py-1.5 text-xs mono-tag items-center gap-1.5">
+          <i class="fa-solid fa-house text-protest-red"></i>
+          <span class="hidden sm:inline">INICIO</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-1">
+          <span class="w-2.5 h-2.5 bg-protest-red inline-block shrink-0"></span>
+          <span id="top-breadcrumb" class="mono-tag text-xs font-bold tracking-wider theme-muted uppercase">
+            MI COMUNIDAD / <span class="theme-text">INICIO</span>
+          </span>
+        </div>
       </div>
 
-      <div class="flex items-center gap-3 flex-1 max-w-xl justify-end">
-        <div class="relative flex-1 max-w-xs hidden sm:block">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-protest-muted text-xs"></i>
+      <div class="flex items-center gap-2.5 flex-wrap justify-end">
+        <div class="relative w-44 lg:w-56 hidden md:block">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
           <input 
             type="text" 
             id="global-search"
             onkeyup="handleGlobalSearch(this.value)"
-            placeholder="Buscar convocatorias, marchas..." 
-            class="w-full bg-[#1F1F1F] border border-protest-border focus:border-protest-red text-xs text-protest-cream pl-8 pr-3 py-1.5 outline-none mono-tag"
+            placeholder="Buscar marchas..." 
+            class="w-full theme-input border-2 focus:border-protest-red text-xs pl-8 pr-3 py-1.5 outline-none mono-tag"
           />
         </div>
-        <button onclick="showToast('Ubicación activa: Santiago de Chile (Región Metropolitana)')" class="mono-tag text-xs bg-[#222222] border border-protest-border px-3 py-1.5 text-protest-cream hover:border-protest-red flex items-center gap-1.5 shrink-0">
+
+        <!-- MEJORA 1: SELECTOR DE MODO CLARO / OSCURO EN CABECERA SUPERIOR -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="brutal-btn-dark px-3 py-1.5 text-xs mono-tag flex items-center gap-2 shrink-0 border-protest-yellow" title="Alternar entre Modo Oscuro y Modo Claro de alto contraste">
+          <i id="theme-toggle-icon" class="fa-solid fa-sun text-yellow-400"></i>
+          <span id="theme-toggle-label">MODO CLARO</span>
+        </button>
+
+        <button onclick="showToast('Ubicación activa: Santiago de Chile (Región Metropolitana)')" class="mono-tag text-xs theme-card-alt border-2 px-3 py-1.5 theme-text hover:border-protest-red flex items-center gap-1.5 shrink-0 font-bold">
           <i class="fa-solid fa-location-dot text-protest-red"></i>
-          <span>SANTIAGO, CHILE +</span>
+          <span class="hidden sm:inline">SANTIAGO, CHILE</span>
+          <span class="sm:hidden">STGO</span>
         </button>
       </div>
     </header>
@@ -313,32 +582,30 @@
     <main class="flex-1 p-5 lg:p-7 max-w-7xl w-full mx-auto">
 
       <!-- ========================================================
-           VISTA 1: INICIO (Vista Web - Inicio.pdf)
+           VISTA 1: INICIO
            ======================================================== -->
       <section id="view-inicio" class="view-section space-y-6">
         
         <!-- Cabecera Hero + KPIs -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <!-- Saludo Hero -->
-          <div class="lg:col-span-7 brutal-card-static p-6 bg-gradient-to-br from-[#1E1414] to-[#151515] border-l-4 border-l-protest-red flex flex-col justify-between">
+          <div class="lg:col-span-7 brutal-card-static p-6 hero-gradient border-l-4 border-l-protest-red flex flex-col justify-between">
             <div>
               <span class="mono-tag text-xs text-protest-red font-bold uppercase tracking-widest">
                 // ORGANIZACIÓN BARRIAL Y POPULAR
               </span>
-              <h2 class="poster-title text-4xl sm:text-5xl text-protest-cream mt-1">
+              <h2 class="poster-title text-4xl sm:text-5xl theme-text mt-1">
                 LA CALLE ES NUESTRA.
               </h2>
-              <p class="text-protest-cream/90 text-base sm:text-lg mt-2 font-medium">
+              <p class="theme-text text-base sm:text-lg mt-2 font-medium opacity-90">
                 Hola, Camila. La ciudad no cambia sola. Nos vemos afuera.
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs mono-tag text-protest-muted">
+            <div class="mt-4 pt-3 border-t theme-divider flex flex-wrap items-center justify-between gap-2 text-xs mono-tag theme-muted">
               <span>CONVOCATORIAS, MUCHAS RAZONES PARA SALIR</span>
-              <span class="text-protest-cream font-bold">SIN PEDIR PERMISO PARA SOÑAR OTRA CIUDAD</span>
+              <span class="theme-text font-bold">SIN PEDIR PERMISO PARA SOÑAR OTRA CIUDAD</span>
             </div>
           </div>
 
-          <!-- 2 Tarjetas de Estadísticas Rústicas -->
           <div class="lg:col-span-5 grid grid-cols-2 gap-4">
             <div class="brutal-card p-5 flex flex-col justify-between cursor-pointer" onclick="switchView('detalle')">
               <div class="flex items-center justify-between">
@@ -348,27 +615,27 @@
                 <i class="fa-solid fa-fire text-protest-red"></i>
               </div>
               <div class="my-2">
-                <div class="poster-title text-5xl text-protest-cream">12</div>
-                <div class="text-sm font-bold text-protest-muted mt-0.5">Eventos activos</div>
+                <div class="poster-title text-5xl theme-text">12</div>
+                <div class="text-sm font-bold theme-muted mt-0.5">Eventos activos</div>
               </div>
-              <div class="mono-tag text-[11px] text-protest-cream underline">
-                VER LAS 12 →
+              <div class="mono-tag text-xs theme-text underline font-bold">
+                VER CONVOCATORIA PRINCIPAL →
               </div>
             </div>
 
             <div class="brutal-card p-5 flex flex-col justify-between cursor-pointer" onclick="switchView('chatgrupal')">
               <div class="flex items-center justify-between">
-                <span class="mono-tag text-[11px] bg-white/10 text-protest-cream px-2 py-0.5 border border-white/20 font-bold">
+                <span class="mono-tag text-[11px] theme-card-alt theme-text px-2 py-0.5 border font-bold">
                   +86 VOCES ESTE MES
                 </span>
-                <i class="fa-solid fa-users text-protest-cream"></i>
+                <i class="fa-solid fa-users theme-text"></i>
               </div>
               <div class="my-2">
                 <div class="poster-title text-5xl text-protest-red">1.284</div>
-                <div class="text-sm font-bold text-protest-muted mt-0.5">Compañeros en la calle</div>
+                <div class="text-sm font-bold theme-muted mt-0.5">Compañeros en la calle</div>
               </div>
-              <div class="mono-tag text-[11px] text-protest-muted">
-                ACTIVOS EN SANTIAGO
+              <div class="mono-tag text-xs theme-muted font-bold">
+                ENTRAR A CHATS →
               </div>
             </div>
           </div>
@@ -379,9 +646,9 @@
           
           <!-- Columna Izquierda: Próximas Marchas / 04 -->
           <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-protest-border pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 theme-border pb-3">
               <div class="flex items-baseline gap-3">
-                <h3 class="poster-title text-2xl sm:text-3xl text-protest-cream">Próximas marchas</h3>
+                <h3 class="poster-title text-2xl sm:text-3xl theme-text">Próximas marchas</h3>
                 <span class="mono-tag text-lg text-protest-red font-bold">/ 04</span>
               </div>
               <div class="flex items-center gap-2">
@@ -391,132 +658,151 @@
               </div>
             </div>
 
-            <!-- Grid 2x2 de Tarjetas de Convocatorias -->
+            <!-- MEJORA 2: Barra de Leyenda y Filtro Rápido por Color de Categoría -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="filterCategory('all', this)" class="cat-filter-btn active-filter mono-tag text-[11px] px-2.5 py-1 font-bold brutal-btn-dark">
+                TODAS
+              </button>
+              <button onclick="filterCategory('vivienda', this)" class="cat-filter-btn mono-tag text-[11px] px-2.5 py-1 font-bold cat-vivienda">
+                <i class="fa-solid fa-house mr-1"></i>VIVIENDA
+              </button>
+              <button onclick="filterCategory('movilidad', this)" class="cat-filter-btn mono-tag text-[11px] px-2.5 py-1 font-bold cat-movilidad">
+                <i class="fa-solid fa-bicycle mr-1"></i>MOVILIDAD
+              </button>
+              <button onclick="filterCategory('derechos', this)" class="cat-filter-btn mono-tag text-[11px] px-2.5 py-1 font-bold cat-derechos">
+                <i class="fa-solid fa-scale-balanced mr-1"></i>DERECHOS / LABORAL
+              </button>
+              <button onclick="filterCategory('medioambiente', this)" class="cat-filter-btn mono-tag text-[11px] px-2.5 py-1 font-bold cat-medioambiente">
+                <i class="fa-solid fa-leaf mr-1"></i>MEDIOAMBIENTE
+              </button>
+            </div>
+
+            <!-- Grid 2x2 de Tarjetas de Convocatorias con Etiquetas de Colores Distintivos (MEJORA 2) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="inicio-events-grid">
               
-              <!-- Evento 1 -->
-              <article class="brutal-card p-4 flex flex-col justify-between">
+              <!-- Evento 1: VIVIENDA (NARANJO) -->
+              <article data-category="vivienda" class="brutal-card p-4 flex flex-col justify-between border-t-4 border-t-orange-500">
                 <div>
                   <div class="flex items-start justify-between gap-2 mb-3">
-                    <div class="bg-protest-red text-white px-2.5 py-1 border border-white/40 text-center leading-none">
-                      <span class="poster-title text-xl block">24</span>
-                      <span class="mono-tag text-[10px] font-bold">OCT 2026</span>
-                    </div>
-                    <span class="mono-tag text-[10px] bg-[#292929] text-protest-cream px-2 py-1 border border-white/15 font-bold">
-                      DERECHO A LA CIUDAD
-                    </span>
-                  </div>
-                  <h4 class="poster-title text-xl text-protest-cream tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Marcha por la Vivienda Digna', 'DERECHO A LA CIUDAD', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)">
-                    Encuentro por una ciudad más justa
-                  </h4>
-                  <p class="text-xs text-protest-muted mt-2 flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-protest-red"></i> Plaza Baquedano
-                  </p>
-                  <p class="mono-tag text-[11px] text-protest-muted mt-1">
-                    24 octubre 2026 · 10:00–13:00
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span class="mono-tag text-xs text-protest-cream font-bold">
-                    <i class="fa-solid fa-user-group text-protest-red mr-1"></i> 248 ya se sumaron
-                  </span>
-                  <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'DERECHO A LA VIVIENDA', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)" class="brutal-btn-red text-xs px-3 py-1">
-                    Unirse
-                  </button>
-                </div>
-              </article>
-
-              <!-- Evento 2 -->
-              <article class="brutal-card p-4 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-start justify-between gap-2 mb-3">
-                    <div class="bg-[#292929] text-protest-cream px-2.5 py-1 border border-white/30 text-center leading-none">
-                      <span class="poster-title text-xl block">25</span>
-                      <span class="mono-tag text-[10px] font-bold">OCT 2026</span>
-                    </div>
-                    <span class="mono-tag text-[10px] bg-[#292929] text-protest-cream px-2 py-1 border border-white/15 font-bold">
-                      MOVILIDAD DIGNA
-                    </span>
-                  </div>
-                  <h4 class="poster-title text-xl text-protest-cream tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD DIGNA', 'Alameda · Metro U. de Chile', '25 octubre 2026 · 09:30–12:00', 186)">
-                    Pedaleamos por una movilidad digna
-                  </h4>
-                  <p class="text-xs text-protest-muted mt-2 flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-protest-red"></i> Alameda · Metro U. de Chile
-                  </p>
-                  <p class="mono-tag text-[11px] text-protest-muted mt-1">
-                    25 octubre 2026 · 09:30–12:00
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span class="mono-tag text-xs text-protest-cream font-bold">
-                    <i class="fa-solid fa-user-group text-protest-red mr-1"></i> 186 ya se sumaron
-                  </span>
-                  <button onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD DIGNA', 'Alameda · Metro U. de Chile', '25 octubre 2026 · 09:30–12:00', 186)" class="brutal-btn-red text-xs px-3 py-1">
-                    Unirse
-                  </button>
-                </div>
-              </article>
-
-              <!-- Evento 3 -->
-              <article class="brutal-card p-4 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-start justify-between gap-2 mb-3">
-                    <div class="bg-[#292929] text-protest-cream px-2.5 py-1 border border-white/30 text-center leading-none">
-                      <span class="poster-title text-xl block">31</span>
-                      <span class="mono-tag text-[10px] font-bold">OCT 2026</span>
-                    </div>
-                    <span class="mono-tag text-[10px] bg-[#292929] text-protest-cream px-2 py-1 border border-white/15 font-bold">
-                      LA VOZ DEL BARRIO
-                    </span>
-                  </div>
-                  <h4 class="poster-title text-xl text-protest-cream tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Cabildo abierto barrial', 'LA VOZ DEL BARRIO', 'Parque de las Esculturas', '31 octubre 2026 · 11:00–13:30', 92)">
-                    Cabildo abierto
-                  </h4>
-                  <p class="text-xs text-protest-muted mt-2 flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-protest-red"></i> Parque de las Esculturas
-                  </p>
-                  <p class="mono-tag text-[11px] text-protest-muted mt-1">
-                    31 octubre 2026 · 11:00–13:30
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span class="mono-tag text-xs text-protest-cream font-bold">
-                    <i class="fa-solid fa-user-group text-protest-red mr-1"></i> 92 ya se sumaron
-                  </span>
-                  <button onclick="openEventDetail('Cabildo abierto barrial', 'LA VOZ DEL BARRIO', 'Parque de las Esculturas', '31 octubre 2026 · 11:00–13:30', 92)" class="brutal-btn-red text-xs px-3 py-1">
-                    Unirse
-                  </button>
-                </div>
-              </article>
-
-              <!-- Evento 4 -->
-              <article class="brutal-card p-4 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-start justify-between gap-2 mb-3">
-                    <div class="bg-[#292929] text-protest-cream px-2.5 py-1 border border-white/30 text-center leading-none">
-                      <span class="poster-title text-xl block">07</span>
+                    <div class="bg-orange-600 text-white px-2.5 py-1 border border-white/40 text-center leading-none">
+                      <span class="poster-title text-xl block">14</span>
                       <span class="mono-tag text-[10px] font-bold">NOV 2026</span>
                     </div>
-                    <span class="mono-tag text-[10px] bg-[#292929] text-protest-cream px-2 py-1 border border-white/15 font-bold">
-                      EL BARRIO SE CUIDA
+                    <span class="mono-tag text-[11px] cat-vivienda px-2.5 py-1 font-bold">
+                      <i class="fa-solid fa-house mr-1"></i>VIVIENDA
                     </span>
                   </div>
-                  <h4 class="poster-title text-xl text-protest-cream tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Recuperemos nuestros espacios verdes', 'EL BARRIO SE CUIDA', 'Parque Forestal · Bellas Artes', '7 noviembre 2026 · 10:00–12:30', 64)">
-                    Recuperemos nuestros espacios verdes
+                  <h4 class="poster-title text-xl theme-text tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Marcha por la Vivienda Digna', 'VIVIENDA', 'vivienda', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)">
+                    Marcha por la Vivienda Digna
                   </h4>
-                  <p class="text-xs text-protest-muted mt-2 flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-protest-red"></i> Parque Forestal · Bellas Artes
+                  <p class="text-sm theme-muted mt-2 flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-location-dot text-orange-500"></i> Plaza Baquedano → Los Héroes
                   </p>
-                  <p class="mono-tag text-[11px] text-protest-muted mt-1">
-                    7 noviembre 2026 · 10:00–12:30
+                  <p class="mono-tag text-xs theme-muted mt-1">
+                    14 noviembre 2026 · 10:00–13:00
                   </p>
                 </div>
-                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <span class="mono-tag text-xs text-protest-cream font-bold">
-                    <i class="fa-solid fa-user-group text-protest-red mr-1"></i> 64 ya se sumaron
+                <div class="mt-4 pt-3 border-t theme-divider flex items-center justify-between">
+                  <span class="mono-tag text-xs theme-text font-bold">
+                    <i class="fa-solid fa-user-group text-orange-500 mr-1"></i> 347 ya se sumaron
                   </span>
-                  <button onclick="openEventDetail('Recuperemos nuestros espacios verdes', 'EL BARRIO SE CUIDA', 'Parque Forestal · Bellas Artes', '7 noviembre 2026 · 10:00–12:30', 64)" class="brutal-btn-red text-xs px-3 py-1">
+                  <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'VIVIENDA', 'vivienda', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)" class="brutal-btn-red text-xs px-3 py-1.5">
+                    Unirse
+                  </button>
+                </div>
+              </article>
+
+              <!-- Evento 2: MOVILIDAD (CELESTE / CYAN) -->
+              <article data-category="movilidad" class="brutal-card p-4 flex flex-col justify-between border-t-4 border-t-cyan-500">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="bg-cyan-700 text-white px-2.5 py-1 border border-white/40 text-center leading-none">
+                      <span class="poster-title text-xl block">25</span>
+                      <span class="mono-tag text-[10px] font-bold">NOV 2026</span>
+                    </div>
+                    <span class="mono-tag text-[11px] cat-movilidad px-2.5 py-1 font-bold">
+                      <i class="fa-solid fa-bicycle mr-1"></i>MOVILIDAD
+                    </span>
+                  </div>
+                  <h4 class="poster-title text-xl theme-text tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD', 'movilidad', 'Alameda · Metro U. de Chile', '25 noviembre 2026 · 09:30–12:00', 186)">
+                    Pedaleamos por una movilidad digna
+                  </h4>
+                  <p class="text-sm theme-muted mt-2 flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-location-dot text-cyan-500"></i> Alameda · Metro U. de Chile
+                  </p>
+                  <p class="mono-tag text-xs theme-muted mt-1">
+                    25 noviembre 2026 · 09:30–12:00
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t theme-divider flex items-center justify-between">
+                  <span class="mono-tag text-xs theme-text font-bold">
+                    <i class="fa-solid fa-user-group text-cyan-500 mr-1"></i> 186 ya se sumaron
+                  </span>
+                  <button onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD', 'movilidad', 'Alameda · Metro U. de Chile', '25 noviembre 2026 · 09:30–12:00', 186)" class="brutal-btn-red text-xs px-3 py-1.5">
+                    Unirse
+                  </button>
+                </div>
+              </article>
+
+              <!-- Evento 3: DERECHOS / SINDICAL (MORADO) -->
+              <article data-category="derechos" class="brutal-card p-4 flex flex-col justify-between border-t-4 border-t-purple-500">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="bg-purple-700 text-white px-2.5 py-1 border border-white/40 text-center leading-none">
+                      <span class="poster-title text-xl block">30</span>
+                      <span class="mono-tag text-[10px] font-bold">NOV 2026</span>
+                    </div>
+                    <span class="mono-tag text-[11px] cat-derechos px-2.5 py-1 font-bold">
+                      <i class="fa-solid fa-scale-balanced mr-1"></i>DERECHOS / LABORAL
+                    </span>
+                  </div>
+                  <h4 class="poster-title text-xl theme-text tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Cabildo y Marcha por Derechos Laborales', 'DERECHOS / LABORAL', 'derechos', 'Parque de las Esculturas', '30 noviembre 2026 · 11:00–13:30', 215)">
+                    Cabildo por Derechos Laborales
+                  </h4>
+                  <p class="text-sm theme-muted mt-2 flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-location-dot text-purple-500"></i> Parque de las Esculturas
+                  </p>
+                  <p class="mono-tag text-xs theme-muted mt-1">
+                    30 noviembre 2026 · 11:00–13:30
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t theme-divider flex items-center justify-between">
+                  <span class="mono-tag text-xs theme-text font-bold">
+                    <i class="fa-solid fa-user-group text-purple-500 mr-1"></i> 215 ya se sumaron
+                  </span>
+                  <button onclick="openEventDetail('Cabildo y Marcha por Derechos Laborales', 'DERECHOS / LABORAL', 'derechos', 'Parque de las Esculturas', '30 noviembre 2026 · 11:00–13:30', 215)" class="brutal-btn-red text-xs px-3 py-1.5">
+                    Unirse
+                  </button>
+                </div>
+              </article>
+
+              <!-- Evento 4: MEDIOAMBIENTE (VERDE) -->
+              <article data-category="medioambiente" class="brutal-card p-4 flex flex-col justify-between border-t-4 border-t-emerald-500">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="bg-emerald-700 text-white px-2.5 py-1 border border-white/40 text-center leading-none">
+                      <span class="poster-title text-xl block">07</span>
+                      <span class="mono-tag text-[10px] font-bold">DIC 2026</span>
+                    </div>
+                    <span class="mono-tag text-[11px] cat-medioambiente px-2.5 py-1 font-bold">
+                      <i class="fa-solid fa-leaf mr-1"></i>MEDIOAMBIENTE
+                    </span>
+                  </div>
+                  <h4 class="poster-title text-xl theme-text tracking-wide hover:text-protest-red cursor-pointer" onclick="openEventDetail('Recuperemos nuestros espacios verdes', 'MEDIOAMBIENTE', 'medioambiente', 'Parque Forestal · Bellas Artes', '7 diciembre 2026 · 10:00–12:30', 164)">
+                    Recuperemos nuestros espacios verdes
+                  </h4>
+                  <p class="text-sm theme-muted mt-2 flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-location-dot text-emerald-500"></i> Parque Forestal · Bellas Artes
+                  </p>
+                  <p class="mono-tag text-xs theme-muted mt-1">
+                    7 diciembre 2026 · 10:00–12:30
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t theme-divider flex items-center justify-between">
+                  <span class="mono-tag text-xs theme-text font-bold">
+                    <i class="fa-solid fa-user-group text-emerald-500 mr-1"></i> 164 ya se sumaron
+                  </span>
+                  <button onclick="openEventDetail('Recuperemos nuestros espacios verdes', 'MEDIOAMBIENTE', 'medioambiente', 'Parque Forestal · Bellas Artes', '7 diciembre 2026 · 10:00–12:30', 164)" class="brutal-btn-red text-xs px-3 py-1.5">
                     Unirse
                   </button>
                 </div>
@@ -525,93 +811,94 @@
             </div>
           </div>
 
-          <!-- Columna Derecha: Mapa Orientativo de Santiago (Modo Oscuro) -->
-          <div class="lg:col-span-5 flex flex-col justify-between brutal-card-static p-4 bg-[#141414]">
+          <!-- Columna Derecha: Mapa Orientativo de Santiago (MEJORA 5: Alto Contraste) -->
+          <div class="lg:col-span-5 flex flex-col justify-between brutal-card-static p-4">
             <div>
-              <div class="flex items-center justify-between border-b border-protest-border pb-2.5 mb-3">
+              <div class="flex items-center justify-between border-b-2 theme-border pb-2.5 mb-3">
                 <div>
-                  <span class="mono-tag text-[10px] text-protest-red font-bold block">SANTIAGO SE ORGANIZA</span>
-                  <h4 class="poster-title text-xl text-protest-cream">PUNTOS DE ENCUENTRO · MAPA ORIENTATIVO</h4>
+                  <span class="mono-tag text-[11px] text-protest-red font-bold block">SANTIAGO SE ORGANIZA</span>
+                  <h4 class="poster-title text-xl theme-text">PUNTOS DE ENCUENTRO · ALTO CONTRASTE</h4>
                 </div>
-                <span class="mono-tag text-[11px] bg-[#222] px-2 py-1 border border-white/15 text-protest-cream">
+                <span class="mono-tag text-xs theme-card-alt px-2 py-1 border theme-text font-bold">
                   N ↑
                 </span>
               </div>
 
-              <!-- Mapa Callejero SVG de Santiago -->
-              <div class="relative w-full h-80 street-map-bg border-2 border-protest-border overflow-hidden select-none">
+              <!-- Mapa Callejero SVG Mejorado -->
+              <div class="relative w-full h-80 street-map-bg border-2 theme-border overflow-hidden select-none">
                 <svg viewBox="0 0 500 340" class="w-full h-full">
                   <!-- Río Mapocho -->
-                  <path d="M 0 95 Q 180 80, 320 65 T 500 45" fill="none" stroke="#263238" stroke-width="18" />
-                  <path d="M 0 95 Q 180 80, 320 65 T 500 45" fill="none" stroke="#37474F" stroke-width="2" stroke-dasharray="6,6" />
+                  <path d="M 0 95 Q 180 80, 320 65 T 500 45" fill="none" stroke="var(--map-river)" stroke-width="20" />
+                  <path d="M 0 95 Q 180 80, 320 65 T 500 45" fill="none" stroke="var(--map-river-dash)" stroke-width="2.5" stroke-dasharray="6,6" />
                   
                   <!-- Parque Forestal / Áreas verdes -->
-                  <polygon points="240,75 350,62 355,95 245,105" fill="#1B2A1E" opacity="0.8" />
-                  <polygon points="140,240 230,235 230,275 140,280" fill="#1B2A1E" opacity="0.8" />
+                  <polygon points="240,75 355,60 360,96 245,108" fill="var(--map-park)" stroke="var(--map-park-stroke)" stroke-width="1.5" />
+                  <polygon points="135,238 235,232 235,278 135,282" fill="var(--map-park)" stroke="var(--map-park-stroke)" stroke-width="1.5" />
 
                   <!-- Arterias principales: Alameda -->
-                  <line x1="0" y1="210" x2="500" y2="125" stroke="#383838" stroke-width="14" />
-                  <line x1="0" y1="210" x2="500" y2="125" stroke="#D92B2B" stroke-width="3" stroke-dasharray="8,4" />
+                  <line x1="0" y1="210" x2="500" y2="125" stroke="var(--map-road-main)" stroke-width="18" />
+                  <line x1="0" y1="210" x2="500" y2="125" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="10,6" opacity="0.65" />
+                  <line x1="0" y1="210" x2="500" y2="125" stroke="#D92B2B" stroke-width="3.5" stroke-dasharray="10,6" />
 
                   <!-- Calles secundarias -->
-                  <line x1="190" y1="0" x2="210" y2="340" stroke="#252525" stroke-width="6" />
-                  <line x1="365" y1="0" x2="395" y2="340" stroke="#2A2A2A" stroke-width="8" />
-                  <line x1="0" y1="270" x2="500" y2="255" stroke="#252525" stroke-width="5" />
+                  <line x1="190" y1="0" x2="210" y2="340" stroke="var(--map-road)" stroke-width="8" />
+                  <line x1="365" y1="0" x2="395" y2="340" stroke="var(--map-road)" stroke-width="10" />
+                  <line x1="0" y1="270" x2="500" y2="255" stroke="var(--map-road)" stroke-width="6" />
 
-                  <!-- Etiquetas de Barrios y Calles -->
-                  <text x="25" y="45" fill="#6E6E6E" font-family="Space Mono" font-size="10" font-weight="bold">RECOLETA</text>
-                  <text x="65" y="84" fill="#546E7A" font-family="Space Mono" font-size="9" font-weight="bold">RÍO MAPOCHO</text>
-                  <text x="245" y="102" fill="#8E8E8E" font-family="Space Mono" font-size="10" font-weight="bold">BELLAS ARTES</text>
-                  <text x="80" y="145" fill="#777" font-family="Space Mono" font-size="10" font-weight="bold">SANTIAGO CENTRO</text>
-                  <text x="210" y="192" fill="#B0B0B0" font-family="Space Mono" font-size="10" font-weight="bold" transform="rotate(-10 210,192)">ALAMEDA</text>
-                  <text x="310" y="295" fill="#6E6E6E" font-family="Space Mono" font-size="9">AV. SANTA ISABEL</text>
+                  <!-- Etiquetas de Barrios y Calles (Tipografía más grande y con halo de contraste) -->
+                  <text x="20" y="45" class="map-label" font-size="12">RECOLETA</text>
+                  <text x="48" y="88" class="map-label-river" font-size="11">RÍO MAPOCHO</text>
+                  <text x="242" y="100" class="map-label-park" font-size="11">BELLAS ARTES</text>
+                  <text x="58" y="148" class="map-label" font-size="12">SANTIAGO CENTRO</text>
+                  <text x="205" y="196" class="map-label" font-size="12" transform="rotate(-10 205,196)">ALAMEDA</text>
+                  <text x="295" y="295" class="map-label" font-size="11">AV. SANTA ISABEL</text>
                 </svg>
 
                 <!-- Pin Interactivo 1: Plaza Baquedano -->
-                <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'DERECHO A LA VIVIENDA', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)" 
+                <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'VIVIENDA', 'vivienda', 'Plaza Baquedano', 'Sábado 14 nov. 2026 · 10:00 h', 347)" 
                         class="absolute top-[36%] left-[72%] -translate-x-1/2 -translate-y-1/2 group text-left">
                   <span class="animate-ping absolute inline-flex h-7 w-7 rounded-full bg-protest-red opacity-75"></span>
-                  <div class="relative flex items-center gap-1.5 bg-protest-red text-white px-2.5 py-1 border-2 border-white shadow-md">
+                  <div class="relative flex items-center gap-1.5 bg-protest-red text-white px-2.5 py-1 border-2 border-white shadow-lg">
                     <i class="fa-solid fa-bullhorn text-xs"></i>
-                    <span class="mono-tag text-[10px] font-bold whitespace-nowrap">Plaza Baquedano</span>
+                    <span class="mono-tag text-[11px] font-bold whitespace-nowrap">Plaza Baquedano</span>
                   </div>
                 </button>
 
                 <!-- Pin Interactivo 2: Alameda / U. de Chile -->
-                <button onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD DIGNA', 'Alameda · Metro U. de Chile', '25 octubre 2026 · 09:30–12:00', 186)" 
+                <button onclick="openEventDetail('Pedaleamos por una movilidad digna', 'MOVILIDAD', 'movilidad', 'Alameda · Metro U. de Chile', '25 noviembre 2026 · 09:30–12:00', 186)" 
                         class="absolute top-[55%] left-[38%] -translate-x-1/2 -translate-y-1/2 group">
-                  <div class="bg-[#181818] hover:bg-protest-red text-protest-cream px-2 py-0.5 border border-protest-red shadow-md flex items-center gap-1 transition-colors">
-                    <span class="w-2 h-2 rounded-full bg-protest-red"></span>
-                    <span class="mono-tag text-[10px] font-bold whitespace-nowrap">Alameda</span>
+                  <div class="map-float-card hover:bg-cyan-600 hover:text-white px-2.5 py-1 border-2 border-cyan-500 shadow-md flex items-center gap-1.5 transition-colors">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                    <span class="mono-tag text-[11px] font-bold whitespace-nowrap">Alameda</span>
                   </div>
                 </button>
 
                 <!-- Pin Interactivo 3: Parque Almagro -->
-                <button onclick="openEventDetail('El agua es un derecho, no un privilegio', 'MEDIOAMBIENTE', 'Parque Almagro · Santiago', 'Sábado 28 nov 2026 · 10:30 h', 210)" 
+                <button onclick="openEventDetail('El agua es un derecho, no un privilegio', 'MEDIOAMBIENTE', 'medioambiente', 'Parque Almagro · Santiago', 'Sábado 28 nov 2026 · 10:30 h', 289)" 
                         class="absolute top-[76%] left-[36%] -translate-x-1/2 -translate-y-1/2 group">
-                  <div class="bg-[#181818] hover:bg-protest-red text-protest-cream px-2 py-0.5 border border-protest-red shadow-md flex items-center gap-1 transition-colors">
-                    <span class="w-2 h-2 rounded-full bg-protest-red"></span>
-                    <span class="mono-tag text-[10px] font-bold whitespace-nowrap">Parque Almagro</span>
+                  <div class="map-float-card hover:bg-emerald-600 hover:text-white px-2.5 py-1 border-2 border-emerald-500 shadow-md flex items-center gap-1.5 transition-colors">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="mono-tag text-[11px] font-bold whitespace-nowrap">Parque Almagro</span>
                   </div>
                 </button>
 
-                <div class="absolute bottom-2 right-2 bg-black/80 px-2 py-1 border border-white/15 mono-tag text-[10px] text-protest-muted">
+                <div class="absolute bottom-2 right-2 map-float-card px-2.5 py-1 border theme-border mono-tag text-[11px] font-bold shadow">
                   Haz clic en un punto para ver la convocatoria
                 </div>
               </div>
             </div>
 
             <!-- Banner Inferior de Cuidado Colectivo -->
-            <div class="mt-4 p-3.5 bg-[#1C1917] border-l-4 border-protest-red flex items-center justify-between gap-3">
+            <div class="mt-4 p-3.5 theme-callout border-l-4 border-protest-red flex items-center justify-between gap-3">
               <div>
-                <h5 class="poster-title text-base text-protest-cream tracking-wide">
+                <h5 class="poster-title text-base theme-text tracking-wide">
                   <i class="fa-solid fa-heart-pulse text-protest-red mr-1"></i> NOS CUIDAMOS ENTRE TODOS.
                 </h5>
-                <p class="text-xs text-protest-muted mt-0.5">
-                  Lleva agua, acuerda un punto de encuentro y no dejes a nadie atrás. Participar también es cuidarnos.
+                <p class="text-xs theme-muted mt-0.5">
+                  Lleva agua, acuerda un punto de encuentro y no dejes a nadie atrás.
                 </p>
               </div>
-              <button onclick="showToast('Protocolo de seguridad ciudadana y piquetes de salud descargado')" class="mono-tag text-[10px] font-bold text-protest-red hover:underline shrink-0">
+              <button onclick="showToast('Protocolo de seguridad ciudadana y piquetes de salud descargado')" class="mono-tag text-xs font-bold text-protest-red hover:underline shrink-0">
                 GUÍA SEGURA →
               </button>
             </div>
@@ -622,31 +909,31 @@
 
 
       <!-- ========================================================
-           VISTA 2: MIS MARCHAS (Vista Web - Mis Marchas.pdf)
+           VISTA 2: MIS MARCHAS
            ======================================================== -->
       <section id="view-mismarchas" class="view-section hidden space-y-6">
         
         <!-- Header Mis Marchas -->
-        <div class="brutal-card-static p-6 bg-[#161616] border-l-4 border-l-protest-red flex flex-wrap items-end justify-between gap-4">
+        <div class="brutal-card-static p-6 border-l-4 border-l-protest-red flex flex-wrap items-end justify-between gap-4">
           <div>
             <span class="mono-tag text-xs text-protest-red font-bold uppercase">
               TU ESPACIO / ORGANIZACIÓN COLECTIVA
             </span>
-            <h2 class="poster-title text-4xl sm:text-5xl text-protest-cream mt-1">
+            <h2 class="poster-title text-4xl sm:text-5xl theme-text mt-1">
               MIS MARCHAS
             </h2>
-            <p class="text-protest-muted text-sm sm:text-base mt-1">
-              Las causas que te mueven. La gente con la que sales a la calle.
+            <p class="theme-muted text-sm sm:text-base mt-1">
+              Las causas que te mueven. Cada categoría diferenciada por color para ubicarlas más rápido.
             </p>
           </div>
-          <div class="bg-[#1F1616] border border-protest-red px-4 py-2.5 text-right">
-            <p class="poster-title text-lg text-protest-cream">LA CALLE ES DE TODOS Y TODAS.</p>
+          <div class="theme-callout border-2 border-protest-red px-4 py-2.5 text-right">
+            <p class="poster-title text-lg theme-text">LA CALLE ES DE TODOS Y TODAS.</p>
             <p class="mono-tag text-xs text-protest-red font-bold">Nos vemos afuera.</p>
           </div>
         </div>
 
         <!-- Barra de Pestañas (Próximas / Finalizadas) -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-protest-border pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 theme-border pb-3">
           <div class="flex items-center gap-2">
             <button id="tab-proximas" onclick="filterMyMarches('proximas')" class="brutal-btn-red px-4 py-2 text-xs mono-tag flex items-center gap-2">
               <span>Próximas</span>
@@ -654,47 +941,47 @@
             </button>
             <button id="tab-finalizadas" onclick="filterMyMarches('finalizadas')" class="brutal-btn-dark px-4 py-2 text-xs mono-tag flex items-center gap-2">
               <span>Finalizadas</span>
-              <span class="bg-black/40 px-1.5 py-0.5 text-[11px]">2</span>
+              <span class="bg-black/20 px-1.5 py-0.5 text-[11px]">2</span>
             </button>
           </div>
 
           <div class="flex items-center gap-3">
-            <span class="mono-tag text-xs text-protest-muted">
+            <span class="mono-tag text-xs theme-muted font-bold">
               <i class="fa-solid fa-arrow-down-short-wide text-protest-red mr-1"></i> PRIMERO LAS MÁS CERCANAS
             </span>
           </div>
         </div>
 
-        <!-- Cuadrícula de Tarjetas de "Mis Marchas" (Próximas) -->
+        <!-- Cuadrícula de Tarjetas de "Mis Marchas" (MEJORA 2: Colores por Categoría) -->
         <div id="mismarchas-proximas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           
-          <!-- Marcha Inscrita 1 -->
-          <article class="brutal-card p-5 flex flex-col justify-between">
+          <!-- Marcha Inscrita 1: EDUCACIÓN (AZUL) -->
+          <article class="brutal-card p-5 flex flex-col justify-between border-t-4 border-t-blue-500">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="mono-tag text-xs bg-protest-red/20 text-protest-red px-2.5 py-1 border border-protest-red font-bold">
-                  EDUCACIÓN
+                <span class="mono-tag text-xs cat-educacion px-2.5 py-1 font-bold">
+                  <i class="fa-solid fa-graduation-cap mr-1"></i>EDUCACIÓN
                 </span>
-                <span class="mono-tag text-xs bg-[#262626] text-protest-cream px-2.5 py-1 border border-white/20 flex items-center gap-1.5 font-bold">
+                <span class="mono-tag text-xs theme-card-alt theme-text px-2.5 py-1 border flex items-center gap-1.5 font-bold">
                   <i class="fa-solid fa-user-check text-green-400"></i> Con Cuenta
                 </span>
               </div>
-              <h3 class="poster-title text-2xl sm:text-3xl text-protest-cream tracking-wide">
+              <h3 class="poster-title text-2xl sm:text-3xl theme-text tracking-wide">
                 POR UNA EDUCACIÓN PÚBLICA Y DIGNA
               </h3>
-              <div class="mt-3 space-y-1 text-sm text-protest-muted">
+              <div class="mt-3 space-y-1.5 text-sm theme-muted">
                 <p class="flex items-center gap-2">
-                  <i class="fa-regular fa-calendar text-protest-red w-4"></i>
-                  <span class="mono-tag text-xs text-protest-cream">Sábado 07 nov 2026 - 11:00 h</span>
+                  <i class="fa-regular fa-calendar text-blue-500 w-4"></i>
+                  <span class="mono-tag text-xs theme-text font-bold">Sábado 07 nov 2026 - 11:00 h</span>
                 </p>
                 <p class="flex items-center gap-2">
-                  <i class="fa-solid fa-location-dot text-protest-red w-4"></i>
+                  <i class="fa-solid fa-location-dot text-blue-500 w-4"></i>
                   <span>Plaza Baquedano · Providencia</span>
                 </p>
               </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <button onclick="openEventDetail('Por una Educación Pública y Digna', 'EDUCACIÓN', 'Plaza Baquedano · Providencia', 'Sábado 07 nov 2026 - 11:00 h', 412)" class="text-xs mono-tag text-protest-muted hover:text-white underline">
+            <div class="mt-5 pt-4 border-t theme-divider flex items-center justify-between gap-3">
+              <button onclick="openEventDetail('Por una Educación Pública y Digna', 'EDUCACIÓN', 'educacion', 'Plaza Baquedano · Providencia', 'Sábado 07 nov 2026 - 11:00 h', 412)" class="text-xs mono-tag theme-text hover:text-protest-red underline font-bold">
                 Ver recorrido y detalles
               </button>
               <button onclick="openChatForMarch('Por una Educación Pública y Digna', 412, 'SÁB 07 NOV · 11:00')" class="brutal-btn-red px-4 py-2 text-xs flex items-center gap-2">
@@ -703,33 +990,33 @@
             </div>
           </article>
 
-          <!-- Marcha Inscrita 2 -->
-          <article class="brutal-card p-5 flex flex-col justify-between">
+          <!-- Marcha Inscrita 2: MEDIOAMBIENTE (VERDE) -->
+          <article class="brutal-card p-5 flex flex-col justify-between border-t-4 border-t-emerald-500">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="mono-tag text-xs bg-protest-red/20 text-protest-red px-2.5 py-1 border border-protest-red font-bold">
-                  MEDIOAMBIENTE
+                <span class="mono-tag text-xs cat-medioambiente px-2.5 py-1 font-bold">
+                  <i class="fa-solid fa-leaf mr-1"></i>MEDIOAMBIENTE
                 </span>
-                <span class="mono-tag text-xs bg-[#262626] text-protest-cream px-2.5 py-1 border border-white/20 flex items-center gap-1.5 font-bold">
+                <span class="mono-tag text-xs theme-card-alt theme-text px-2.5 py-1 border flex items-center gap-1.5 font-bold">
                   <i class="fa-solid fa-user-check text-green-400"></i> Con Cuenta
                 </span>
               </div>
-              <h3 class="poster-title text-2xl sm:text-3xl text-protest-cream tracking-wide">
+              <h3 class="poster-title text-2xl sm:text-3xl theme-text tracking-wide">
                 EL AGUA ES UN DERECHO, NO UN PRIVILEGIO.
               </h3>
-              <div class="mt-3 space-y-1 text-sm text-protest-muted">
+              <div class="mt-3 space-y-1.5 text-sm theme-muted">
                 <p class="flex items-center gap-2">
-                  <i class="fa-regular fa-calendar text-protest-red w-4"></i>
-                  <span class="mono-tag text-xs text-protest-cream">Sábado 28 nov 2026 - 10:30 h</span>
+                  <i class="fa-regular fa-calendar text-emerald-500 w-4"></i>
+                  <span class="mono-tag text-xs theme-text font-bold">Sábado 28 nov 2026 - 10:30 h</span>
                 </p>
                 <p class="flex items-center gap-2">
-                  <i class="fa-solid fa-location-dot text-protest-red w-4"></i>
+                  <i class="fa-solid fa-location-dot text-emerald-500 w-4"></i>
                   <span>Parque Almagro · Santiago</span>
                 </p>
               </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <button onclick="openEventDetail('El agua es un derecho, no un privilegio', 'MEDIOAMBIENTE', 'Parque Almagro · Santiago', 'Sábado 28 nov 2026 - 10:30 h', 289)" class="text-xs mono-tag text-protest-muted hover:text-white underline">
+            <div class="mt-5 pt-4 border-t theme-divider flex items-center justify-between gap-3">
+              <button onclick="openEventDetail('El agua es un derecho, no un privilegio', 'MEDIOAMBIENTE', 'medioambiente', 'Parque Almagro · Santiago', 'Sábado 28 nov 2026 - 10:30 h', 289)" class="text-xs mono-tag theme-text hover:text-protest-red underline font-bold">
                 Ver recorrido y detalles
               </button>
               <button onclick="openChatForMarch('El agua es un derecho, no un privilegio', 289, 'SÁB 28 NOV · 10:30')" class="brutal-btn-red px-4 py-2 text-xs flex items-center gap-2">
@@ -738,33 +1025,33 @@
             </div>
           </article>
 
-          <!-- Marcha Inscrita 3 -->
-          <article class="brutal-card p-5 flex flex-col justify-between">
+          <!-- Marcha Inscrita 3: DERECHOS (MORADO) -->
+          <article class="brutal-card p-5 flex flex-col justify-between border-t-4 border-t-purple-500">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="mono-tag text-xs bg-protest-red/20 text-protest-red px-2.5 py-1 border border-protest-red font-bold">
-                  DERECHOS
+                <span class="mono-tag text-xs cat-derechos px-2.5 py-1 font-bold">
+                  <i class="fa-solid fa-scale-balanced mr-1"></i>DERECHOS
                 </span>
-                <span class="mono-tag text-xs bg-[#141414] text-protest-yellow px-2.5 py-1 border border-protest-yellow/50 flex items-center gap-1.5 font-bold">
+                <span class="mono-tag text-xs theme-panel-deep text-protest-yellow px-2.5 py-1 border border-yellow-500/60 flex items-center gap-1.5 font-bold">
                   <i class="fa-solid fa-user-secret"></i> Anónimo
                 </span>
               </div>
-              <h3 class="poster-title text-2xl sm:text-3xl text-protest-cream tracking-wide">
+              <h3 class="poster-title text-2xl sm:text-3xl theme-text tracking-wide">
                 NI UNA MENOS. JUNTAS EN LA CALLE.
               </h3>
-              <div class="mt-3 space-y-1 text-sm text-protest-muted">
+              <div class="mt-3 space-y-1.5 text-sm theme-muted">
                 <p class="flex items-center gap-2">
-                  <i class="fa-regular fa-calendar text-protest-red w-4"></i>
-                  <span class="mono-tag text-xs text-protest-cream">Miércoles 25 nov 2026 - 18:00 h</span>
+                  <i class="fa-regular fa-calendar text-purple-500 w-4"></i>
+                  <span class="mono-tag text-xs theme-text font-bold">Miércoles 25 nov 2026 - 18:00 h</span>
                 </p>
                 <p class="flex items-center gap-2">
-                  <i class="fa-solid fa-location-dot text-protest-red w-4"></i>
+                  <i class="fa-solid fa-location-dot text-purple-500 w-4"></i>
                   <span>Plaza de Armas · Santiago</span>
                 </p>
               </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <button onclick="openEventDetail('Ni Una Menos. Juntas en la calle', 'DERECHOS', 'Plaza de Armas · Santiago', 'Miércoles 25 nov 2026 - 18:00 h', 640)" class="text-xs mono-tag text-protest-muted hover:text-white underline">
+            <div class="mt-5 pt-4 border-t theme-divider flex items-center justify-between gap-3">
+              <button onclick="openEventDetail('Ni Una Menos. Juntas en la calle', 'DERECHOS', 'derechos', 'Plaza de Armas · Santiago', 'Miércoles 25 nov 2026 - 18:00 h', 640)" class="text-xs mono-tag theme-text hover:text-protest-red underline font-bold">
                 Ver recorrido y detalles
               </button>
               <button onclick="openChatForMarch('Ni Una Menos. Juntas en la calle', 640, 'MIÉ 25 NOV · 18:00')" class="brutal-btn-red px-4 py-2 text-xs flex items-center gap-2">
@@ -773,33 +1060,33 @@
             </div>
           </article>
 
-          <!-- Marcha Inscrita 4 -->
-          <article class="brutal-card p-5 flex flex-col justify-between">
+          <!-- Marcha Inscrita 4: VIVIENDA (NARANJO) -->
+          <article class="brutal-card p-5 flex flex-col justify-between border-t-4 border-t-orange-500">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="mono-tag text-xs bg-protest-red/20 text-protest-red px-2.5 py-1 border border-protest-red font-bold">
-                  VIVIENDA
+                <span class="mono-tag text-xs cat-vivienda px-2.5 py-1 font-bold">
+                  <i class="fa-solid fa-house mr-1"></i>VIVIENDA
                 </span>
-                <span class="mono-tag text-xs bg-[#141414] text-protest-yellow px-2.5 py-1 border border-protest-yellow/50 flex items-center gap-1.5 font-bold">
+                <span class="mono-tag text-xs theme-panel-deep text-protest-yellow px-2.5 py-1 border border-yellow-500/60 flex items-center gap-1.5 font-bold">
                   <i class="fa-solid fa-user-secret"></i> Anónimo
                 </span>
               </div>
-              <h3 class="poster-title text-2xl sm:text-3xl text-protest-cream tracking-wide">
+              <h3 class="poster-title text-2xl sm:text-3xl theme-text tracking-wide">
                 POR EL DERECHO A LA VIVIENDA
               </h3>
-              <div class="mt-3 space-y-1 text-sm text-protest-muted">
+              <div class="mt-3 space-y-1.5 text-sm theme-muted">
                 <p class="flex items-center gap-2">
-                  <i class="fa-regular fa-calendar text-protest-red w-4"></i>
-                  <span class="mono-tag text-xs text-protest-cream">Sábado 05 dic 2026 - 11:00 h</span>
+                  <i class="fa-regular fa-calendar text-orange-500 w-4"></i>
+                  <span class="mono-tag text-xs theme-text font-bold">Sábado 14 nov 2026 - 10:00 h</span>
                 </p>
                 <p class="flex items-center gap-2">
-                  <i class="fa-solid fa-location-dot text-protest-red w-4"></i>
-                  <span>Plaza Los Héroes · Santiago</span>
+                  <i class="fa-solid fa-location-dot text-orange-500 w-4"></i>
+                  <span>Plaza Baquedano a Los Héroes</span>
                 </p>
               </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'DERECHO A LA VIVIENDA', 'Plaza Baquedano a Los Héroes', 'Sábado 14 nov. 2026 · 10:00 h', 347)" class="text-xs mono-tag text-protest-muted hover:text-white underline">
+            <div class="mt-5 pt-4 border-t theme-divider flex items-center justify-between gap-3">
+              <button onclick="openEventDetail('Marcha por la Vivienda Digna', 'VIVIENDA', 'vivienda', 'Plaza Baquedano a Los Héroes', 'Sábado 14 nov. 2026 · 10:00 h', 347)" class="text-xs mono-tag theme-text hover:text-protest-red underline font-bold">
                 Ver recorrido y detalles
               </button>
               <button onclick="openChatForMarch('Marcha por la Vivienda Digna', 347, 'SÁB 14 NOV · 10:00')" class="brutal-btn-red px-4 py-2 text-xs flex items-center gap-2">
@@ -810,32 +1097,32 @@
 
         </div>
 
-        <!-- Cuadrícula Oculta de Marchas Finalizadas (Para mostrar interactividad de pestañas) -->
+        <!-- Cuadrícula Oculta de Marchas Finalizadas -->
         <div id="mismarchas-finalizadas-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-5">
-          <article class="brutal-card-static p-5 opacity-75">
+          <article class="brutal-card-static p-5 opacity-80">
             <div class="flex items-center justify-between mb-2">
-              <span class="mono-tag text-xs bg-white/10 text-protest-muted px-2 py-0.5">FINALIZADA · SEP 2026</span>
-              <span class="mono-tag text-xs text-protest-yellow"><i class="fa-solid fa-user-secret mr-1"></i>Anónimo</span>
+              <span class="mono-tag text-xs theme-card-alt theme-muted px-2 py-0.5 border">FINALIZADA · SEP 2026</span>
+              <span class="mono-tag text-xs text-protest-yellow font-bold"><i class="fa-solid fa-user-secret mr-1"></i>Anónimo</span>
             </div>
-            <h3 class="poster-title text-2xl text-protest-cream">MARCHA POR LA SALUD DIGNA BARRIAL</h3>
-            <p class="text-xs text-protest-muted mt-1">Plaza Baquedano · 815 asistentes</p>
+            <h3 class="poster-title text-2xl theme-text">MARCHA POR LA SALUD DIGNA BARRIAL</h3>
+            <p class="text-sm theme-muted mt-1">Plaza Baquedano · 815 asistentes</p>
           </article>
-          <article class="brutal-card-static p-5 opacity-75">
+          <article class="brutal-card-static p-5 opacity-80">
             <div class="flex items-center justify-between mb-2">
-              <span class="mono-tag text-xs bg-white/10 text-protest-muted px-2 py-0.5">FINALIZADA · AGO 2026</span>
-              <span class="mono-tag text-xs text-green-400"><i class="fa-solid fa-user-check mr-1"></i>Con Cuenta</span>
+              <span class="mono-tag text-xs theme-card-alt theme-muted px-2 py-0.5 border">FINALIZADA · AGO 2026</span>
+              <span class="mono-tag text-xs text-green-400 font-bold"><i class="fa-solid fa-user-check mr-1"></i>Con Cuenta</span>
             </div>
-            <h3 class="poster-title text-2xl text-protest-cream">ASAMBLEA ABIERTA TRANSPORTE PÚBLICO</h3>
-            <p class="text-xs text-protest-muted mt-1">Parque Almagro · 310 asistentes</p>
+            <h3 class="poster-title text-2xl theme-text">ASAMBLEA ABIERTA TRANSPORTE PÚBLICO</h3>
+            <p class="text-sm theme-muted mt-1">Parque Almagro · 310 asistentes</p>
           </article>
         </div>
 
         <!-- Footer de Mis Marchas -->
-        <div class="brutal-card-static p-5 bg-[#141414] flex flex-wrap items-center justify-between gap-4">
+        <div class="brutal-card-static p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h4 class="poster-title text-xl text-protest-cream">NO MARCHAS SOLA. ¡AQUÍ NOS ENCONTRAMOS!</h4>
-            <p class="text-xs text-protest-muted mt-0.5">
-              Ayuda y cuidados colectivos: La organización también es cuidado. Coordina el encuentro y revisa los avisos en el chat antes de salir.
+            <h4 class="poster-title text-xl theme-text">NO MARCHAS SOLA. ¡AQUÍ NOS ENCONTRAMOS!</h4>
+            <p class="text-sm theme-muted mt-0.5">
+              Coordina el encuentro y revisa los avisos en el chat antes de salir.
             </p>
           </div>
           <button onclick="switchView('inicio')" class="brutal-btn-dark px-5 py-2.5 text-xs mono-tag">
@@ -847,56 +1134,60 @@
 
       <!-- ========================================================
            VISTA 3: INFORMACIÓN DE LA MARCHA / DETALLE
-           (Vista Web - Informacion de la marcha.pdf)
            ======================================================== -->
       <section id="view-detalle" class="view-section hidden space-y-5">
         
-        <!-- Barra Superior de Retorno y Acciones -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <button onclick="switchView('inicio')" class="mono-tag text-xs text-protest-muted hover:text-protest-cream flex items-center gap-2 font-bold">
-            <i class="fa-solid fa-arrow-left text-protest-red"></i> VOLVER A CONVOCATORIAS
-          </button>
+        <!-- MEJORA 3: Barra Superior de Retorno Prominente y Acciones -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b-2 theme-border">
+          <div class="flex items-center gap-2.5">
+            <button onclick="goBack()" class="brutal-btn-back px-4 py-2 text-xs mono-tag flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i> VOLVER A PANTALLA ANTERIOR
+            </button>
+            <button onclick="switchView('inicio')" class="brutal-btn-dark px-3 py-2 text-xs mono-tag flex items-center gap-1.5">
+              <i class="fa-solid fa-house text-protest-red"></i> IR AL INICIO
+            </button>
+          </div>
           <div class="flex items-center gap-2">
-            <button onclick="showToast('Convocatoria guardada en tus marcadores')" class="brutal-btn-dark px-3 py-1.5 text-xs mono-tag">
+            <button onclick="showToast('Convocatoria guardada en tus marcadores')" class="brutal-btn-dark px-3 py-2 text-xs mono-tag">
               + GUARDAR MARCHA
             </button>
-            <button onclick="showToast('Enlace de difusión copiado para compartir en redes')" class="brutal-btn-dark px-3 py-1.5 text-xs mono-tag">
+            <button onclick="showToast('Enlace de difusión copiado para compartir en redes')" class="brutal-btn-dark px-3 py-2 text-xs mono-tag">
               <i class="fa-solid fa-bullhorn text-protest-red mr-1"></i> CORRE LA VOZ
             </button>
           </div>
         </div>
 
-        <!-- Diseño en 2 Columnas: Información e Inscripción (Izquierda) + Mapa de Recorrido (Derecha) -->
+        <!-- Diseño en 2 Columnas: Información e Inscripción (Izquierda) + Mapa de Alto Contraste (Derecha) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           <!-- Columna Izquierda: Detalles de la Convocatoria + Botones de Inscripción -->
-          <div class="lg:col-span-6 space-y-5 brutal-card-static p-6 bg-[#161616]">
+          <div class="lg:col-span-6 space-y-5 brutal-card-static p-6">
             
             <div class="flex flex-wrap items-center gap-2">
-              <span id="detail-category" class="mono-tag text-xs bg-protest-red text-white px-2.5 py-1 font-bold">
-                DERECHO A LA VIVIENDA
+              <span id="detail-category" class="mono-tag text-xs cat-vivienda px-3 py-1 font-bold">
+                <i class="fa-solid fa-house mr-1"></i>VIVIENDA
               </span>
-              <span class="mono-tag text-xs bg-[#262626] text-green-400 px-2.5 py-1 border border-green-500/40 font-bold">
+              <span class="mono-tag text-xs theme-card-alt text-green-400 px-2.5 py-1 border border-green-500/50 font-bold">
                 ● CONVOCATORIA ABIERTA
               </span>
             </div>
 
             <div>
-              <h2 id="detail-title" class="poster-title text-4xl sm:text-5xl text-protest-cream tracking-wide">
+              <h2 id="detail-title" class="poster-title text-4xl sm:text-5xl theme-text tracking-wide">
                 Marcha por la Vivienda Digna
               </h2>
-              <div class="mt-3 inline-flex items-center gap-2 bg-[#241717] border-2 border-protest-red px-3 py-1.5">
+              <div class="mt-3 inline-flex items-center gap-2 theme-callout border-2 border-protest-red px-3.5 py-1.5">
                 <i class="fa-solid fa-users text-protest-red"></i>
-                <span id="detail-count" class="mono-tag text-sm font-bold text-protest-cream">347 compañeros inscritos</span>
+                <span id="detail-count" class="mono-tag text-sm font-bold theme-text">347 compañeros inscritos</span>
               </div>
             </div>
 
             <!-- Organizadores -->
-            <div class="p-3.5 bg-[#1F1F1F] border-l-4 border-protest-cream">
-              <span class="mono-tag text-[10px] text-protest-muted uppercase font-bold block">
-                CONVOCAN DESDE LOS BARRIOS · ORGANIZADORES VERIFICADOS
+            <div class="p-4 theme-card-alt border-l-4 border-protest-red">
+              <span class="mono-tag text-[11px] theme-muted uppercase font-bold block">
+                <i class="fa-solid fa-people-group text-protest-red mr-1"></i> ORGANIZADORES VERIFICADOS
               </span>
-              <p class="text-sm font-bold text-protest-cream mt-0.5">
+              <p class="text-base font-bold theme-text mt-1">
                 Coordinadora por la Vivienda Digna + Movimiento de Pobladores en Lucha
               </p>
             </div>
@@ -906,171 +1197,174 @@
               <h3 class="poster-title text-xl text-protest-red tracking-wide">
                 LA CASA ES UN DERECHO, NO UN NEGOCIO.
               </h3>
-              <p class="text-sm text-protest-cream/90 leading-relaxed">
+              <p class="text-sm sm:text-base theme-text opacity-90 leading-relaxed">
                 Nos juntamos para exigir arriendos justos, suelo para vivir y una solución real para las familias sin casa. Marchamos por una ciudad que no expulse a sus vecinos. Trae tu lienzo, tu voz y a tu gente: el derecho a un techo se defiende en comunidad.
               </p>
             </div>
 
-            <!-- Datos Clave: Cuándo y Dónde -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <div class="p-3.5 bg-[#121212] border border-protest-border">
-                <span class="mono-tag text-[10px] text-protest-red font-bold block">CUÁNDO</span>
-                <p id="detail-date" class="font-bold text-sm text-protest-cream mt-1">Sábado 14 nov. 2026</p>
-                <p class="mono-tag text-xs text-protest-muted">10:00 h · Salida a las 10:30 h</p>
+            <!-- Datos Clave: Cuándo y Dónde (Tarjetas más claras y legibles) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-4 theme-panel-deep border-2 theme-border">
+                <span class="mono-tag text-xs text-protest-red font-bold flex items-center gap-1.5">
+                  <i class="fa-regular fa-calendar-check"></i> CUÁNDO
+                </span>
+                <p id="detail-date" class="font-bold text-base theme-text mt-1">Sábado 14 nov. 2026</p>
+                <p class="mono-tag text-xs theme-muted mt-0.5">10:00 h · Salida 10:30 h</p>
               </div>
-              <div class="p-3.5 bg-[#121212] border border-protest-border">
-                <span class="mono-tag text-[10px] text-protest-red font-bold block">NOS ENCONTRAMOS EN</span>
-                <p id="detail-location" class="font-bold text-sm text-protest-cream mt-1">Plaza Baquedano</p>
-                <p class="mono-tag text-xs text-protest-muted">Santiago · Metro Baquedano</p>
+              <div class="p-4 theme-panel-deep border-2 theme-border">
+                <span class="mono-tag text-xs text-protest-red font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot"></i> PUNTO DE ENCUENTRO
+                </span>
+                <p id="detail-location" class="font-bold text-base theme-text mt-1">Plaza Baquedano</p>
+                <p class="mono-tag text-xs theme-muted mt-0.5">Santiago · Metro Baquedano</p>
               </div>
             </div>
 
-            <!-- DOS BOTONES PROMINENTES DE INSCRIPCIÓN (Pública o Anónima) -->
-            <div class="pt-3 space-y-3 border-t-2 border-protest-border">
+            <!-- DOS BOTONES PROMINENTES DE INSCRIPCIÓN -->
+            <div class="pt-3 space-y-3 border-t-2 theme-border">
               <button onclick="registerToEvent('con_cuenta')" class="w-full brutal-btn-red py-3.5 px-4 text-sm flex items-center justify-center gap-2">
                 <i class="fa-solid fa-fist-raised"></i>
                 <span>Inscribirme con mi cuenta</span>
               </button>
 
-              <button onclick="registerToEvent('anonimo')" class="w-full brutal-btn-dark py-3.5 px-4 text-sm flex items-center justify-center gap-2 border-protest-yellow/60 hover:border-protest-yellow">
+              <button onclick="registerToEvent('anonimo')" class="w-full brutal-btn-dark py-3.5 px-4 text-sm flex items-center justify-center gap-2 border-yellow-500">
                 <i class="fa-solid fa-shield-halved text-protest-yellow"></i>
                 <span>Inscribirme de forma anónima</span>
               </button>
 
-              <p class="mono-tag text-[11px] text-protest-muted text-center leading-snug pt-1">
+              <p class="mono-tag text-xs theme-muted text-center leading-snug pt-1">
                 <i class="fa-solid fa-lock text-protest-red mr-1"></i>
                 Tu presencia suma. En modo anónimo no mostramos tu nombre ni tu perfil a otros participantes.
               </p>
             </div>
 
-            <!-- Acceso rápido al Chat Grupal de esta marcha -->
-            <div class="p-3.5 bg-[#1C1414] border border-protest-red/50 flex items-center justify-between gap-3">
+            <!-- Acceso rápido al Chat Grupal y Subgrupo Privado -->
+            <div class="p-4 theme-callout border-2 border-protest-red flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p class="text-xs font-bold text-protest-cream">¿Ya eres parte de esta convocatoria?</p>
-                <p class="mono-tag text-[11px] text-protest-muted">Coordina el punto de encuentro con los 347 inscritos.</p>
+                <p class="text-sm font-bold theme-text">¿Ya eres parte de esta convocatoria?</p>
+                <p class="mono-tag text-xs theme-muted">Coordina el punto de encuentro en el Chat o Subgrupo.</p>
               </div>
-              <button onclick="switchView('chatgrupal')" class="brutal-btn-dark px-3 py-1.5 text-xs mono-tag shrink-0">
-                Ir al Chat →
-              </button>
-            </div>
-
-            <div class="pt-2 border-t border-white/10">
-              <p class="poster-title text-base text-protest-muted tracking-wide">
-                "NO HAY QUE TENER CASA PROPIA PARA EXIGIRLA. HAY QUE TENER GANAS DE CAMBIAR LAS COSAS."
-              </p>
+              <div class="flex items-center gap-2">
+                <button onclick="switchView('chatgrupal')" class="brutal-btn-red px-3.5 py-2 text-xs mono-tag shrink-0">
+                  Ir al Chat →
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Columna Derecha: Mapa del Trazado (Réplica exacta de tu imagen subida) -->
+          <!-- Columna Derecha: MEJORA 5 — Mapa del Trazado con Alto Contraste y Etiquetas Ampliadas -->
           <div class="lg:col-span-6 space-y-4">
-            <div class="brutal-card-static p-4 bg-[#141414]">
-              <div class="flex items-center justify-between mb-3">
+            <div class="brutal-card-static p-4">
+              <div class="flex items-center justify-between mb-3 pb-2 border-b-2 theme-border">
                 <div>
-                  <span class="mono-tag text-[10px] text-protest-red font-bold block">LA CALLE QUE VAMOS A MOVER</span>
-                  <h3 class="poster-title text-2xl text-protest-cream">SANTIAGO · BAQUEDANO → LOS HÉROES</h3>
+                  <span class="mono-tag text-[11px] text-protest-red font-bold block">LA CALLE QUE VAMOS A MOVER · MAPA MEJORADO</span>
+                  <h3 class="poster-title text-2xl theme-text">SANTIAGO · BAQUEDANO → LOS HÉROES</h3>
                 </div>
-                <span class="mono-tag text-xs bg-protest-red text-white px-2.5 py-1 font-bold">
+                <span class="mono-tag text-xs bg-protest-red text-white px-3 py-1 font-bold border border-white/40">
                   3 KM A PIE
                 </span>
               </div>
 
-              <!-- Mapa de Ruta Trazada (Igual a la captura de 'Vista Web - Informacion de la marcha.pdf') -->
-              <div class="relative w-full h-[380px] street-map-bg border-2 border-protest-border overflow-hidden select-none">
-                <svg viewBox="0 0 600 400" class="w-full h-full">
-                  <!-- Cuadrícula de manzanas urbanas -->
-                  <g fill="#1B1B1B" stroke="#262626" stroke-width="1">
-                    <rect x="20" y="20" width="70" height="50" />
-                    <rect x="105" y="20" width="80" height="50" />
-                    <rect x="200" y="20" width="90" height="45" />
-                    <rect x="305" y="20" width="85" height="45" />
-                    <rect x="405" y="20" width="75" height="45" />
-                    <rect x="20" y="140" width="60" height="75" />
-                    <rect x="95" y="140" width="85" height="75" />
-                    <rect x="195" y="145" width="95" height="65" />
-                    <rect x="305" y="145" width="90" height="55" />
-                    <rect x="130" y="280" width="100" height="85" />
-                    <rect x="245" y="260" width="110" height="100" />
-                    <rect x="370" y="240" width="115" height="120" />
+              <!-- Mapa de Ruta Trazada con Alto Contraste -->
+              <div class="relative w-full h-[420px] street-map-bg border-2 theme-border overflow-hidden select-none">
+                <svg viewBox="0 0 600 420" class="w-full h-full">
+                  <!-- Manzanas urbanas de alto contraste -->
+                  <g fill="var(--map-block)" stroke="var(--map-block-stroke)" stroke-width="1.5">
+                    <rect x="20" y="18" width="75" height="52" rx="2" />
+                    <rect x="110" y="18" width="85" height="52" rx="2" />
+                    <rect x="210" y="18" width="90" height="48" rx="2" />
+                    <rect x="315" y="18" width="85" height="48" rx="2" />
+                    <rect x="415" y="18" width="62" height="48" rx="2" />
+                    <rect x="20" y="142" width="62" height="78" rx="2" />
+                    <rect x="96" y="142" width="88" height="78" rx="2" />
+                    <rect x="198" y="148" width="94" height="68" rx="2" />
+                    <rect x="360" y="148" width="112" height="48" rx="2" />
+                    <rect x="135" y="295" width="105" height="82" rx="2" />
+                    <rect x="255" y="275" width="115" height="100" rx="2" />
+                    <rect x="385" y="252" width="95" height="120" rx="2" />
                   </g>
 
                   <!-- Río Mapocho -->
-                  <path d="M 0 120 Q 200 100, 400 90 T 600 75" fill="none" stroke="#2D373C" stroke-width="18" />
-                  <text x="40" y="108" fill="#808E95" font-family="Space Mono" font-size="10" font-weight="bold" transform="rotate(-5 40,108)">RÍO MAPOCHO</text>
+                  <path d="M 0 118 Q 200 98, 400 88 T 600 72" fill="none" stroke="var(--map-river)" stroke-width="22" />
+                  <path d="M 0 118 Q 200 98, 400 88 T 600 72" fill="none" stroke="var(--map-river-dash)" stroke-width="2.5" stroke-dasharray="8,6" />
+                  <text x="34" y="112" class="map-label-river" font-size="13" transform="rotate(-5 34,112)">RÍO MAPOCHO</text>
 
                   <!-- Parque Forestal y Cerro Santa Lucía -->
-                  <polygon points="190,112 365,100 365,130 190,138" fill="#232D23" />
-                  <text x="245" y="125" fill="#7D8C7D" font-family="Space Mono" font-size="9" font-weight="bold">PARQUE FORESTAL</text>
-                  <ellipse cx="322" cy="168" rx="14" ry="26" fill="#232D23" />
-                  <text x="345" y="160" fill="#888" font-family="Space Mono" font-size="9" font-weight="bold">CERRO</text>
-                  <text x="345" y="172" fill="#888" font-family="Space Mono" font-size="9" font-weight="bold">SANTA LUCÍA</text>
+                  <polygon points="185,112 375,98 375,134 185,142" fill="var(--map-park)" stroke="var(--map-park-stroke)" stroke-width="2" />
+                  <text x="218" y="128" class="map-label-park" font-size="12.5">PARQUE FORESTAL</text>
+                  <ellipse cx="324" cy="175" rx="18" ry="28" fill="var(--map-park)" stroke="var(--map-park-stroke)" stroke-width="2" />
+                  <text x="348" y="170" class="map-label-park" font-size="12">CERRO</text>
+                  <text x="348" y="185" class="map-label-park" font-size="12">SANTA LUCÍA</text>
 
                   <!-- Avenida Vicuña Mackenna -->
-                  <line x1="485" y1="0" x2="515" y2="400" stroke="#3A3A3A" stroke-width="12" />
-                  <text x="520" y="245" fill="#888" font-family="Space Mono" font-size="9" transform="rotate(86 520,245)">VICUÑA MACKENNA</text>
+                  <line x1="490" y1="0" x2="520" y2="420" stroke="var(--map-road)" stroke-width="16" />
+                  <text x="530" y="245" class="map-label" font-size="12" transform="rotate(86 530,245)">VICUÑA MACKENNA</text>
 
                   <!-- ALAMEDA / AV. LIBERTADOR B. O'HIGGINS -->
-                  <line x1="0" y1="285" x2="600" y2="145" stroke="#454545" stroke-width="18" />
+                  <line x1="0" y1="295" x2="600" y2="152" stroke="var(--map-road-main)" stroke-width="26" />
 
-                  <!-- TRAZADO ROJO DE LA MARCHA (De Punto 1 a Punto 2) -->
-                  <line x1="495" y1="170" x2="60" y2="272" stroke="#D92B2B" stroke-width="7" />
+                  <!-- TRAZADO ROJO DE LA MARCHA CON BORDE BLANCO DE ALTO CONTRASTE -->
+                  <line x1="502" y1="175" x2="62" y2="280" stroke="var(--map-route-casing)" stroke-width="14" stroke-linecap="round" />
+                  <line x1="502" y1="175" x2="62" y2="280" stroke="#D92B2B" stroke-width="9" stroke-linecap="round" />
                   
-                  <!-- Flechas de dirección sobre la Alameda -->
-                  <text x="380" y="203" fill="#FFFFFF" font-family="Space Mono" font-size="16" font-weight="bold" transform="rotate(-13 380,203)">&lt;</text>
-                  <text x="255" y="232" fill="#FFFFFF" font-family="Space Mono" font-size="16" font-weight="bold" transform="rotate(-13 255,232)">&lt;</text>
-                  <text x="125" y="262" fill="#FFFFFF" font-family="Space Mono" font-size="16" font-weight="bold" transform="rotate(-13 125,262)">&lt;</text>
+                  <!-- Flechas de dirección claras sobre la Alameda -->
+                  <text x="385" y="209" fill="#FFFFFF" font-family="Space Mono" font-size="18" font-weight="bold" transform="rotate(-13 385,209)">◀</text>
+                  <text x="255" y="240" fill="#FFFFFF" font-family="Space Mono" font-size="18" font-weight="bold" transform="rotate(-13 255,240)">◀</text>
+                  <text x="128" y="270" fill="#FFFFFF" font-family="Space Mono" font-size="18" font-weight="bold" transform="rotate(-13 128,270)">◀</text>
 
-                  <!-- Nombres de Hitos Urbanos -->
-                  <text x="32" y="55" fill="#888" font-family="Space Mono" font-size="9" font-weight="bold">BELLAVISTA</text>
-                  <text x="190" y="172" fill="#999" font-family="Space Mono" font-size="9" font-weight="bold">BELLAS ARTES</text>
-                  <text x="105" y="210" fill="#AAA" font-family="Space Mono" font-size="10" font-weight="bold">LA MONEDA</text>
-                  <text x="178" y="272" fill="#999" font-family="Space Mono" font-size="9" font-weight="bold">U. DE CHILE</text>
-                  <text x="300" y="325" fill="#888" font-family="Space Mono" font-size="9" font-weight="bold">SANTIAGO CENTRO</text>
-                  <text x="265" y="262" fill="#CCCCCC" font-family="Space Mono" font-size="10" font-weight="bold" transform="rotate(-13 265,262)">
+                  <!-- Nombres de Hitos Urbanos (Etiquetas ampliadas y nítidas) -->
+                  <text x="32" y="54" class="map-label" font-size="12.5">BELLAVISTA</text>
+                  <text x="195" y="176" class="map-label" font-size="12">BELLAS ARTES</text>
+                  <text x="98" y="218" class="map-label" font-size="13">LA MONEDA</text>
+                  <text x="165" y="286" class="map-label" font-size="12">METRO U. DE CHILE</text>
+                  <text x="275" y="340" class="map-label" font-size="12.5">SANTIAGO CENTRO</text>
+                  <text x="230" y="276" class="map-label" font-size="13" transform="rotate(-13 230,276)">
                     ALAMEDA / AV. LIBERTADOR B. O'HIGGINS
                   </text>
 
                   <!-- Nodo (1) Plaza Baquedano -->
-                  <circle cx="495" cy="170" r="12" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.5" />
-                  <text x="491" y="174" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="bold">1</text>
+                  <circle cx="502" cy="175" r="16" fill="#D92B2B" stroke="#FFFFFF" stroke-width="3.5" />
+                  <text x="497" y="180" fill="#FFFFFF" font-family="Space Mono" font-size="14" font-weight="bold">1</text>
 
                   <!-- Nodo (2) Metro Los Héroes -->
-                  <circle cx="60" cy="272" r="12" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.5" />
-                  <text x="56" y="276" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="bold">2</text>
+                  <circle cx="62" cy="280" r="16" fill="#D92B2B" stroke="#FFFFFF" stroke-width="3.5" />
+                  <text x="57" y="285" fill="#FFFFFF" font-family="Space Mono" font-size="14" font-weight="bold">2</text>
                 </svg>
 
                 <!-- Caja Flotante 01: Plaza Baquedano -->
-                <div class="absolute top-12 right-12 bg-[#141414]/95 border-2 border-protest-red p-3 shadow-lg max-w-[210px]">
-                  <span class="mono-tag text-[10px] text-protest-red font-bold block">01 / NOS JUNTAMOS · 10:00</span>
-                  <p class="font-bold text-sm text-white mt-0.5">Plaza Baquedano</p>
-                  <p class="mono-tag text-[11px] text-protest-muted">Metro Baquedano</p>
+                <div class="absolute top-6 right-5 map-float-card border-2 border-protest-red p-3 shadow-xl max-w-[225px]">
+                  <span class="mono-tag text-[11px] text-protest-red font-bold block">01 / INICIO · 10:00 H</span>
+                  <p class="font-bold text-sm mt-0.5">Plaza Baquedano</p>
+                  <p class="mono-tag text-[11px] theme-muted">Metro Baquedano (L1/L5)</p>
                 </div>
 
                 <!-- Caja Flotante 02: Metro Los Héroes -->
-                <div class="absolute bottom-12 left-5 bg-[#141414]/95 border-2 border-protest-red p-3 shadow-lg max-w-[210px]">
-                  <span class="mono-tag text-[10px] text-protest-red font-bold block">02 / CIERRE · 12:00</span>
-                  <p class="font-bold text-sm text-white mt-0.5">Metro Los Héroes</p>
+                <div class="absolute bottom-11 left-4 map-float-card border-2 border-protest-red p-3 shadow-xl max-w-[215px]">
+                  <span class="mono-tag text-[11px] text-protest-red font-bold block">02 / CIERRE · 12:00 H</span>
+                  <p class="font-bold text-sm mt-0.5">Metro Los Héroes</p>
+                  <p class="mono-tag text-[11px] theme-muted">Alameda esq. Los Héroes</p>
                 </div>
 
                 <!-- Leyenda inferior del mapa -->
-                <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] mono-tag text-protest-muted bg-black/80 px-3 py-1 border border-white/10">
+                <div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] mono-tag map-float-card px-3 py-1.5 border theme-border font-bold">
                   <span class="flex items-center gap-2">
-                    <span class="w-4 h-1 bg-protest-red inline-block"></span> RECORRIDO A PIE
+                    <span class="w-5 h-1.5 bg-protest-red inline-block"></span> RECORRIDO A PIE (3 KM)
                   </span>
-                  <span>MAPA ORIENTATIVO · NORTE ↑</span>
+                  <span>MAPA ALTO CONTRASTE · NORTE ↑</span>
                 </div>
               </div>
 
               <!-- Tarjetas de Etapas del Recorrido debajo del mapa -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                <div class="p-3 bg-[#1A1A1A] border-l-4 border-protest-red">
+                <div class="p-3.5 theme-card-alt border-l-4 border-protest-red">
                   <span class="mono-tag text-xs text-protest-red font-bold">01 · INICIO</span>
-                  <p class="font-bold text-sm text-protest-cream mt-0.5">Nos reunimos en Baquedano</p>
-                  <p class="text-xs text-protest-muted mt-0.5">10:00 h · Salimos por Alameda a las 10:30 h.</p>
+                  <p class="font-bold text-sm theme-text mt-0.5">Nos reunimos en Baquedano</p>
+                  <p class="text-xs theme-muted mt-0.5">10:00 h · Salimos por Alameda a las 10:30 h.</p>
                 </div>
-                <div class="p-3 bg-[#1A1A1A] border-l-4 border-protest-cream">
-                  <span class="mono-tag text-xs text-protest-cream font-bold">02 · CIERRE</span>
-                  <p class="font-bold text-sm text-protest-cream mt-0.5">Llegamos a Los Héroes</p>
-                  <p class="text-xs text-protest-muted mt-0.5">12:00 h · Cierre colectivo y lectura del petitorio.</p>
+                <div class="p-3.5 theme-card-alt border-l-4 border-orange-500">
+                  <span class="mono-tag text-xs text-orange-500 font-bold">02 · CIERRE</span>
+                  <p class="font-bold text-sm theme-text mt-0.5">Llegamos a Los Héroes</p>
+                  <p class="text-xs theme-muted mt-0.5">12:00 h · Cierre colectivo y lectura del petitorio.</p>
                 </div>
               </div>
             </div>
@@ -1081,54 +1375,82 @@
 
 
       <!-- ========================================================
-           VISTA 4: CHAT GRUPAL (Vista Web - Chat grupal.pdf)
+           VISTA 4: CHAT GRUPAL
            ======================================================== -->
       <section id="view-chatgrupal" class="view-section hidden">
-        <div class="brutal-card-static bg-[#141414] flex flex-col h-[calc(100vh-130px)] min-h-[580px]">
+        <div class="brutal-card-static flex flex-col h-[calc(100vh-125px)] min-h-[600px]">
           
           <!-- Cabecera del Chat Grupal -->
-          <div class="p-4 sm:p-5 bg-[#191919] border-b-2 border-protest-border flex flex-wrap items-center justify-between gap-4">
+          <div class="p-4 sm:p-5 theme-panel-deep border-b-2 theme-border flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="mono-tag text-[10px] bg-protest-red text-white px-2 py-0.5 font-bold">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="mono-tag text-[11px] bg-protest-red text-white px-2.5 py-0.5 font-bold">
                   CHAT GRUPAL · LA CALLE SE ORGANIZA
                 </span>
-                <span id="chat-date-badge" class="mono-tag text-[10px] bg-[#262626] text-protest-cream px-2 py-0.5 border border-white/15">
+                <span id="chat-date-badge" class="mono-tag text-[11px] theme-card-alt theme-text px-2 py-0.5 border font-bold">
                   SÁB 14 NOV · 10:00
                 </span>
               </div>
-              <h2 id="chat-march-title" class="poster-title text-2xl sm:text-3xl text-protest-cream mt-1">
+              <h2 id="chat-march-title" class="poster-title text-2xl sm:text-3xl theme-text mt-1">
                 Marcha por la Vivienda Digna
               </h2>
               <p class="mono-tag text-xs text-green-400 font-bold flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
                 <span id="chat-active-count">347 compañeros activos</span>
               </p>
             </div>
 
-            <!-- Botones de Acción de Cabecera (Incluye ir a Subgrupos Privados) -->
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button onclick="switchView('detalle')" class="brutal-btn-dark px-3 py-2 text-xs mono-tag">
-                VER CONVOCATORIA
-              </button>
-              <button onclick="switchView('chatprivado')" class="brutal-btn-red px-4 py-2 text-xs mono-tag flex items-center gap-2">
-                <i class="fa-solid fa-lock"></i>
-                <span>Ver Subgrupos Privados</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="switchView('detalle')" class="brutal-btn-dark px-3.5 py-2 text-xs mono-tag">
+                <i class="fa-solid fa-map-location-dot text-protest-red mr-1"></i> VER CONVOCATORIA
               </button>
             </div>
           </div>
 
-          <!-- Mensaje Fijado por la Organización -->
-          <div class="bg-[#231515] border-b-2 border-protest-red px-5 py-2.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 text-xs">
-              <span class="mono-tag font-bold text-protest-red shrink-0">
-                <i class="fa-solid fa-thumbtack mr-1"></i> FIJADO POR LA ORGANIZACIÓN:
+          <!-- MEJORA 4: BARRA SUPERIOR CENTRAL DE ALTA VISIBILIDAD PARA SUBGRUPOS PRIVADOS -->
+          <div class="p-3 theme-panel border-b-2 border-protest-red grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="px-4 py-3 theme-card-alt border-2 theme-border flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-comments text-protest-red text-lg"></i>
+                <div>
+                  <span class="mono-tag text-xs font-bold theme-text block">CHAT GRUPAL GENERAL (ACTIVO)</span>
+                  <span class="text-xs theme-muted">Todos los asistentes de la convocatoria</span>
+                </div>
+              </div>
+              <span class="mono-tag text-xs bg-green-600 text-white px-2 py-0.5 font-bold">347</span>
+            </div>
+
+            <button onclick="switchView('chatprivado')" class="subgroup-cta-btn px-5 py-3 text-left flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 bg-black/30 border-2 border-yellow-300 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-lock text-yellow-300 text-lg"></i>
+                </span>
+                <div>
+                  <span class="poster-title text-lg sm:text-xl tracking-wide block leading-none">
+                    VER SUBGRUPOS PRIVADOS →
+                  </span>
+                  <span class="mono-tag text-[11px] text-yellow-200 font-bold block mt-0.5">
+                    Coordina con tu grupo cercano · Sector Norte (18)
+                  </span>
+                </div>
+              </div>
+              <span class="mono-tag text-xs bg-yellow-400 text-black px-2.5 py-1 font-extrabold shrink-0">
+                ENTRAR
               </span>
-              <span class="text-protest-cream font-medium">
+            </button>
+          </div>
+
+          <!-- Mensaje Fijado por la Organización -->
+          <div class="theme-pinned border-b-2 border-protest-red px-5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="mono-tag font-bold text-protest-red shrink-0">
+                <i class="fa-solid fa-thumbtack mr-1"></i> FIJADO:
+              </span>
+              <span class="theme-text font-semibold">
                 10:00 h Plaza Baquedano. Salimos 10:30 por Alameda hasta Los Héroes. ¡Nadie se queda atrás!
               </span>
             </div>
-            <span class="mono-tag text-[10px] text-protest-muted hidden md:inline">HOY SÁBADO 14 DE NOVIEMBRE</span>
+            <span class="mono-tag text-[11px] theme-muted hidden md:inline font-bold">SÁB 14 NOV</span>
           </div>
 
           <!-- Cuerpo de Mensajes del Chat Grupal -->
@@ -1139,15 +1461,15 @@
               <div class="w-9 h-9 bg-protest-red text-white font-bold mono-tag text-xs flex items-center justify-center border border-white/40 shrink-0">
                 VR
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs text-protest-cream">Valentina Rojas</span>
+                    <span class="font-bold text-sm theme-text">Valentina Rojas</span>
                     <span class="mono-tag text-[10px] bg-protest-red text-white px-1.5 py-0.5 font-bold">ORGANIZACIÓN</span>
                   </div>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:12</span>
+                  <span class="mono-tag text-xs theme-muted">09:12</span>
                 </div>
-                <p class="text-sm text-protest-cream/90">
+                <p class="text-sm theme-text opacity-95">
                   ¡Buen día, compas! Nos juntamos a las 10 en Plaza Baquedano, por el lado de la Alameda.
                 </p>
               </div>
@@ -1155,39 +1477,38 @@
 
             <!-- Mensaje 2: Anónimo #42 -->
             <div class="flex items-start gap-3 max-w-2xl">
-              <div class="w-9 h-9 bg-[#252525] text-protest-yellow font-bold mono-tag text-xs flex items-center justify-center border border-protest-yellow/50 shrink-0">
+              <div class="w-9 h-9 theme-panel-deep text-protest-yellow font-bold mono-tag text-xs flex items-center justify-center border border-yellow-500/60 shrink-0">
                 <i class="fa-solid fa-user-secret"></i>
               </div>
-              <div class="bg-[#1B1B1B] border border-protest-yellow/30 p-3.5 flex-1">
+              <div class="theme-msg-other border border-yellow-500/50 p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs text-protest-yellow">Participante Anónimo #42</span>
-                    <span class="mono-tag text-[10px] bg-black/50 text-protest-muted px-1.5 py-0.5 border border-white/10">IDENTIDAD PROTEGIDA</span>
+                    <span class="font-bold text-sm text-protest-yellow">Participante Anónimo #42</span>
+                    <span class="mono-tag text-[10px] theme-panel-deep theme-muted px-1.5 py-0.5 border">IDENTIDAD PROTEGIDA</span>
                   </div>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:14</span>
+                  <span class="mono-tag text-xs theme-muted">09:14</span>
                 </div>
-                <p class="text-sm text-protest-cream/90">
+                <p class="text-sm theme-text opacity-95">
                   ¡Buena! ¿Hay algo para ubicarlos? Voy por primera vez y no cacho bien el punto.
                 </p>
               </div>
             </div>
 
-            <!-- Mensaje 3: Nico Soto (Con Foto del Punto de Encuentro) -->
+            <!-- Mensaje 3: Nico Soto -->
             <div class="flex items-start gap-3 max-w-2xl">
-              <div class="w-9 h-9 bg-[#2C2C2C] text-protest-cream font-bold mono-tag text-xs flex items-center justify-center border border-white/20 shrink-0">
+              <div class="w-9 h-9 theme-card-alt theme-text font-bold mono-tag text-xs flex items-center justify-center border shrink-0">
                 NS
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-xs text-protest-cream">Nico Soto</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:16</span>
+                  <span class="font-bold text-sm theme-text">Nico Soto</span>
+                  <span class="mono-tag text-xs theme-muted">09:16</span>
                 </div>
-                <p class="text-sm text-protest-cream/90 mb-2.5">
+                <p class="text-sm theme-text opacity-95 mb-2.5">
                   Acá mismo. Busquen el lienzo rojo, ya estamos llegando.
                 </p>
-                <!-- Tarjeta visual adjunta del punto de encuentro -->
-                <div class="bg-[#121212] border-2 border-protest-red p-3 max-w-md">
-                  <div class="flex items-center justify-between text-[10px] mono-tag text-protest-red font-bold mb-1">
+                <div class="theme-panel-deep border-2 border-protest-red p-3 max-w-md">
+                  <div class="flex items-center justify-between text-[11px] mono-tag text-protest-red font-bold mb-1">
                     <span><i class="fa-solid fa-camera mr-1"></i> FOTO DEL PUNTO DE ENCUENTRO</span>
                     <span>EN VIVO</span>
                   </div>
@@ -1195,7 +1516,7 @@
                     <span class="bg-protest-red text-white poster-title text-lg px-4 py-1 border border-white shadow">
                       "LA CASA ES UN DERECHO — VIVIENDA DIGNA AHORA"
                     </span>
-                    <span class="mono-tag text-[10px] text-protest-cream mt-2">
+                    <span class="mono-tag text-[11px] text-white mt-2">
                       📍 PLAZA BAQUEDANO · LADO ALAMEDA
                     </span>
                   </div>
@@ -1205,28 +1526,28 @@
 
             <!-- Mensaje 4: Diego Muñoz -->
             <div class="flex items-start gap-3 max-w-2xl">
-              <div class="w-9 h-9 bg-[#2C2C2C] text-protest-cream font-bold mono-tag text-xs flex items-center justify-center border border-white/20 shrink-0">
+              <div class="w-9 h-9 theme-card-alt theme-text font-bold mono-tag text-xs flex items-center justify-center border shrink-0">
                 DM
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-xs text-protest-cream">Diego Muñoz</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:18</span>
+                  <span class="font-bold text-sm theme-text">Diego Muñoz</span>
+                  <span class="mono-tag text-xs theme-muted">09:18</span>
                 </div>
-                <p class="text-sm text-protest-cream/90">
+                <p class="text-sm theme-text opacity-95">
                   ¡Eso! A las 10:30 salimos por Alameda hasta Los Héroes. Traigan agüita, va a pegar el sol.
                 </p>
               </div>
             </div>
 
-            <!-- Mensaje 5: Camila Morales (Tú) -->
+            <!-- Mensaje 5: Camila Morales -->
             <div class="flex items-start justify-end gap-3">
-              <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-xl">
+              <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-xl">
                 <div class="flex items-center justify-between gap-4 mb-1">
-                  <span class="font-bold text-xs text-protest-red">Camila Morales - Tú</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:20</span>
+                  <span class="font-bold text-sm text-protest-red">Camila Morales - Tú</span>
+                  <span class="mono-tag text-xs theme-muted">09:20</span>
                 </div>
-                <p class="text-sm text-protest-cream">
+                <p class="text-sm theme-text">
                   ¡Bacán! Voy saliendo con mis vecinas. Nos vemos al lado del lienzo rojo, compas.
                 </p>
               </div>
@@ -1238,17 +1559,17 @@
           </div>
 
           <!-- Barra Inferior de Escritura del Chat Grupal -->
-          <div class="p-4 bg-[#191919] border-t-2 border-protest-border space-y-2.5">
+          <div class="p-4 theme-panel-deep border-t-2 theme-border space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2">
-                <span id="chat-identity-indicator" class="mono-tag text-[11px] text-protest-cream font-bold">
+                <span id="chat-identity-indicator" class="mono-tag text-xs theme-text font-bold">
                   <i class="fa-solid fa-user-check text-green-400 mr-1"></i> ESCRIBES COMO CAMILA MORALES
                 </span>
-                <button onclick="toggleChatIdentity()" class="mono-tag text-[11px] text-protest-yellow hover:underline font-bold">
+                <button onclick="toggleChatIdentity()" class="mono-tag text-xs text-protest-yellow hover:underline font-bold">
                   · CAMBIAR A ANÓNIMO
                 </button>
               </div>
-              <span class="mono-tag text-[10px] text-protest-muted">
+              <span class="mono-tag text-[11px] theme-muted">
                 Nos organizamos con respeto. Nos cuidamos entre todos.
               </span>
             </div>
@@ -1261,7 +1582,7 @@
                 type="text" 
                 id="group-chat-input"
                 placeholder="Escribe aquí, compa. Tu voz también mueve la calle..." 
-                class="flex-1 bg-[#111111] border-2 border-protest-border focus:border-protest-red px-4 py-2.5 text-sm text-protest-cream outline-none"
+                class="flex-1 theme-input border-2 focus:border-protest-red px-4 py-2.5 text-sm outline-none"
               />
               <button type="submit" class="brutal-btn-red px-6 py-2.5 text-xs mono-tag">
                 Enviar
@@ -1275,53 +1596,73 @@
 
       <!-- ========================================================
            VISTA 5: CHAT PRIVADO DE SUBGRUPO
-           (Vista Web - Chat grupal privado.pdf)
            ======================================================== -->
       <section id="view-chatprivado" class="view-section hidden">
-        <div class="brutal-card-static bg-[#141414] flex flex-col h-[calc(100vh-130px)] min-h-[580px] border-protest-red">
+        <div class="brutal-card-static flex flex-col h-[calc(100vh-125px)] min-h-[600px] border-protest-red">
           
           <!-- Cabecera de Subgrupo Privado -->
-          <div class="p-4 sm:p-5 bg-[#1B1212] border-b-2 border-protest-red flex flex-wrap items-center justify-between gap-4">
+          <div class="p-4 sm:p-5 theme-callout border-b-2 border-protest-red flex flex-wrap items-center justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="mono-tag text-[10px] bg-protest-red text-white px-2 py-0.5 font-bold">
+                <span class="mono-tag text-[11px] bg-protest-red text-white px-2.5 py-0.5 font-bold">
                   <i class="fa-solid fa-lock mr-1"></i> MARCHA POR LA VIVIENDA DIGNA · SUBGRUPO
                 </span>
-                <span class="mono-tag text-[10px] bg-black/60 text-protest-yellow px-2 py-0.5 border border-protest-yellow/40 font-bold">
+                <span class="mono-tag text-[11px] theme-panel-deep text-protest-yellow px-2 py-0.5 border border-yellow-500/60 font-bold">
                   SOLO POR INVITACIÓN · NO ES EL CHAT GENERAL
                 </span>
               </div>
-              <h2 class="poster-title text-2xl sm:text-3xl text-protest-cream mt-1 flex items-center gap-2">
+              <h2 class="poster-title text-2xl sm:text-3xl theme-text mt-1 flex items-center gap-2">
                 <i class="fa-solid fa-shield-halved text-protest-red text-xl"></i>
                 <span>Subgrupo Privado: Coordinación Sector Norte</span>
               </h2>
-              <p class="mono-tag text-xs text-protest-cream/80 font-bold">
+              <p class="mono-tag text-xs theme-muted font-bold">
                 18 compañeros verificados · Recoleta / Independencia / Patronato
               </p>
             </div>
 
-            <!-- Botones de Cabecera -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <button onclick="switchView('chatgrupal')" class="brutal-btn-dark px-3.5 py-2 text-xs mono-tag">
-                ← CHAT GENERAL (347 ACTIVOS)
-              </button>
-              <button onclick="openInviteModal()" class="brutal-btn-red px-4 py-2 text-xs mono-tag">
-                Invitar / Gestionar ↗
+              <button onclick="openInviteModal()" class="brutal-btn-red px-4 py-2.5 text-xs mono-tag">
+                <i class="fa-solid fa-user-plus mr-1"></i> Invitar / Gestionar ↗
               </button>
             </div>
           </div>
 
+          <!-- MEJORA 3 y 4: Barra Superior Espejo para Volver al Chat General sin Perderse -->
+          <div class="p-3 theme-panel border-b-2 theme-border grid grid-cols-1 md:grid-cols-2 gap-3">
+            <button onclick="switchView('chatgrupal')" class="brutal-btn-back px-4 py-2.5 text-left flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-arrow-left text-base"></i>
+                <div>
+                  <span class="mono-tag text-xs font-extrabold block">← VOLVER AL CHAT GRUPAL GENERAL</span>
+                  <span class="text-[11px] opacity-80">347 compañeros activos en la marcha</span>
+                </div>
+              </div>
+              <span class="mono-tag text-xs bg-protest-red text-white px-2 py-0.5 font-bold">IR</span>
+            </button>
+
+            <div class="px-4 py-2.5 theme-callout border-2 border-protest-red flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-lock text-protest-red text-lg"></i>
+                <div>
+                  <span class="mono-tag text-xs font-bold theme-text block">SUBGRUPO PRIVADO (ACTIVO)</span>
+                  <span class="text-xs theme-muted">Coordinación Sector Norte · Encriptado</span>
+                </div>
+              </div>
+              <span class="mono-tag text-xs bg-yellow-400 text-black px-2 py-0.5 font-bold">18</span>
+            </div>
+          </div>
+
           <!-- Acuerdo Fijado del Sector Norte -->
-          <div class="bg-[#1F1A14] border-b border-protest-yellow/40 px-5 py-2.5 flex items-center justify-between gap-3">
-            <div class="text-xs">
+          <div class="theme-pinned-priv border-b border-yellow-500/50 px-5 py-2.5 flex items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm">
               <span class="mono-tag font-bold text-protest-yellow mr-2">
-                <i class="fa-solid fa-thumbtack mr-1"></i> ACUERDO DEL SECTOR NORTE · FIJADO POR VALENTINA:
+                <i class="fa-solid fa-thumbtack mr-1"></i> ACUERDO SECTOR NORTE:
               </span>
-              <span class="text-protest-cream">
+              <span class="theme-text font-medium">
                 10:00 h Plaza Baquedano, lado Alameda. Busquen el lienzo rojo. Salimos juntos a las 10:30.
               </span>
             </div>
-            <span class="mono-tag text-[10px] text-protest-muted shrink-0 hidden md:inline">SÁB 14 NOV</span>
+            <span class="mono-tag text-[11px] theme-muted shrink-0 hidden md:inline font-bold">SÁB 14 NOV</span>
           </div>
 
           <!-- Mensajes del Subgrupo Privado -->
@@ -1332,54 +1673,54 @@
               <div class="w-9 h-9 bg-protest-red text-white font-bold mono-tag text-xs flex items-center justify-center border border-white/40 shrink-0">
                 VR
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs text-protest-cream">Valentina Rojas</span>
+                    <span class="font-bold text-sm theme-text">Valentina Rojas</span>
                     <span class="mono-tag text-[10px] bg-protest-red text-white px-1.5 py-0.5 font-bold">COORDINACIÓN</span>
                   </div>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:32</span>
+                  <span class="mono-tag text-xs theme-muted">09:32</span>
                 </div>
-                <p class="text-sm text-protest-cream/90">
+                <p class="text-sm theme-text opacity-95">
                   ¡Buen día, compas del norte! Dejemos acá las ubicaciones para llegar junt@s a la marcha por la vivienda digna. Nos vemos a las 10 en Baquedano, junto al lienzo rojo. ¡Nadie se queda atrás!
                 </p>
               </div>
             </div>
 
-            <!-- Mensaje 2: Diego Muñoz (Con Mini Mapa de Ubicación en Vivo) -->
+            <!-- Mensaje 2: Diego Muñoz (Mini Mapa Mejorado con Alto Contraste) -->
             <div class="flex items-start gap-3 max-w-2xl">
-              <div class="w-9 h-9 bg-[#2C2C2C] text-protest-cream font-bold mono-tag text-xs flex items-center justify-center border border-white/20 shrink-0">
+              <div class="w-9 h-9 theme-card-alt theme-text font-bold mono-tag text-xs flex items-center justify-center border shrink-0">
                 DM
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-xs text-protest-cream">Diego Muñoz</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:34</span>
+                  <span class="font-bold text-sm theme-text">Diego Muñoz</span>
+                  <span class="mono-tag text-xs theme-muted">09:34</span>
                 </div>
-                <p class="text-sm text-protest-cream/90 mb-2.5">
+                <p class="text-sm theme-text opacity-95 mb-2.5">
                   Ya llegué, cabres. Les comparto dónde estoy. Al ladito del metro.
                 </p>
 
-                <!-- Mini Mapa de Ubicación en Vivo embebido en el chat -->
-                <div class="bg-[#121212] border-2 border-protest-red p-3 max-w-md">
+                <div class="theme-panel-deep border-2 border-protest-red p-3 max-w-md">
                   <div class="flex items-center justify-between mb-2">
                     <span class="mono-tag text-[10px] bg-protest-red text-white px-2 py-0.5 font-bold">
                       ● EN VIVO · DIEGO AQUÍ ESTOY
                     </span>
-                    <span class="mono-tag text-[10px] text-protest-muted">
-                      Actualizado hace 10s · visible por 30 min
+                    <span class="mono-tag text-[10px] theme-muted">
+                      Hace 10s · 30 min
                     </span>
                   </div>
-                  <div class="relative h-28 street-map-bg border border-white/15 overflow-hidden flex items-center justify-center">
-                    <svg viewBox="0 0 300 110" class="w-full h-full">
-                      <path d="M 0 30 Q 150 25, 300 20" stroke="#263238" stroke-width="10" fill="none" />
-                      <line x1="0" y1="80" x2="300" y2="55" stroke="#3E3E3E" stroke-width="12" />
-                      <text x="15" y="22" fill="#607D8B" font-family="Space Mono" font-size="8">RÍO MAPOCHO</text>
-                      <text x="20" y="72" fill="#AAA" font-family="Space Mono" font-size="8">ALAMEDA</text>
-                      <text x="210" y="45" fill="#888" font-family="Space Mono" font-size="8">PROVIDENCIA</text>
-                      <circle cx="175" cy="65" r="8" fill="#D92B2B" stroke="#FFF" stroke-width="2" />
+                  <div class="relative h-32 street-map-bg border theme-border overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 320 120" class="w-full h-full">
+                      <path d="M 0 32 Q 160 26, 320 20" stroke="var(--map-river)" stroke-width="14" fill="none" />
+                      <line x1="0" y1="86" x2="320" y2="56" stroke="var(--map-road-main)" stroke-width="16" />
+                      <line x1="0" y1="86" x2="320" y2="56" stroke="#D92B2B" stroke-width="4" stroke-dasharray="6,4" />
+                      <text x="14" y="25" class="map-label-river" font-size="10">RÍO MAPOCHO</text>
+                      <text x="18" y="80" class="map-label" font-size="10.5">ALAMEDA</text>
+                      <text x="208" y="47" class="map-label" font-size="10">PROVIDENCIA</text>
+                      <circle cx="182" cy="70" r="10" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.5" />
                     </svg>
-                    <div class="absolute bottom-1.5 left-2 bg-black/80 px-2 py-0.5 text-[10px] mono-tag text-protest-cream border border-white/15">
+                    <div class="absolute bottom-1.5 left-2 map-float-card px-2 py-0.5 text-[11px] mono-tag font-bold border theme-border">
                       📍 Plaza Baquedano · lado Alameda
                     </div>
                   </div>
@@ -1389,34 +1730,34 @@
 
             <!-- Mensaje 3: Nico Soto -->
             <div class="flex items-start gap-3 max-w-2xl">
-              <div class="w-9 h-9 bg-[#2C2C2C] text-protest-cream font-bold mono-tag text-xs flex items-center justify-center border border-white/20 shrink-0">
+              <div class="w-9 h-9 theme-card-alt theme-text font-bold mono-tag text-xs flex items-center justify-center border shrink-0">
                 NS
               </div>
-              <div class="bg-[#1E1E1E] border border-protest-border p-3.5 flex-1">
+              <div class="theme-msg-other border p-3.5 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold text-xs text-protest-cream">Nico Soto</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:36</span>
+                  <span class="font-bold text-sm theme-text">Nico Soto</span>
+                  <span class="mono-tag text-xs theme-muted">09:36</span>
                 </div>
-                <p class="text-sm text-protest-cream/90">
+                <p class="text-sm theme-text opacity-95">
                   Bacán, Diego. Vamos 4 desde Patronato, cruzando por Pío Nono. En 10 min estamos ahí con el lienzo. ¿Nos esperan?
                 </p>
               </div>
             </div>
 
-            <!-- Mensaje 4: Camila Morales - Tú (Con ubicación compartida) -->
+            <!-- Mensaje 4: Camila Morales -->
             <div class="flex items-start justify-end gap-3">
-              <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-xl">
+              <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-xl">
                 <div class="flex items-center justify-between gap-4 mb-1">
-                  <span class="font-bold text-xs text-protest-red">Camila Morales - Tú</span>
-                  <span class="mono-tag text-[10px] text-protest-muted">09:38</span>
+                  <span class="font-bold text-sm text-protest-red">Camila Morales - Tú</span>
+                  <span class="mono-tag text-xs theme-muted">09:38</span>
                 </div>
-                <p class="text-sm text-protest-cream mb-2.5">
+                <p class="text-sm theme-text mb-2.5">
                   ¡Obvio, compa! Voy con mis vecinas desde Recoleta. Llegamos en 15 min. Dejo mi ubicación también, para no perdernos.
                 </p>
-                <div class="bg-black/60 border border-protest-red px-3 py-2 flex items-center justify-between gap-3">
+                <div class="theme-panel-deep border border-protest-red px-3 py-2 flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2 text-xs">
                     <i class="fa-solid fa-location-crosshairs text-protest-red animate-spin"></i>
-                    <span class="mono-tag text-[11px] text-protest-cream font-bold">
+                    <span class="mono-tag text-xs theme-text font-bold">
                       Recoleta / Bellavista — En camino a Plaza Baquedano
                     </span>
                   </div>
@@ -1433,17 +1774,17 @@
           </div>
 
           <!-- Aviso de Canal Encriptado + Barra de Escritura -->
-          <div class="p-4 bg-[#191919] border-t-2 border-protest-border space-y-2.5">
+          <div class="p-4 theme-panel-deep border-t-2 theme-border space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="mono-tag text-[11px] text-protest-yellow flex items-center gap-1.5 font-bold">
+              <span class="mono-tag text-xs text-protest-yellow flex items-center gap-1.5 font-bold">
                 <i class="fa-solid fa-lock"></i>
-                Canal privado encriptado para el subgrupo · SOLO LO VE TU SUBGRUPO
+                Canal privado encriptado · SOLO LO VE TU SUBGRUPO
               </span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="shareLiveLocationInSubgroup()" class="brutal-btn-dark px-2.5 py-1 text-[10px] mono-tag text-protest-red border-protest-red">
-                  <i class="fa-solid fa-location-dot mr-1"></i> COMPARTIR UBICACIÓN EN VIVO
+                <button type="button" onclick="shareLiveLocationInSubgroup()" class="brutal-btn-dark px-2.5 py-1.5 text-[11px] mono-tag border-protest-red">
+                  <i class="fa-solid fa-location-dot text-protest-red mr-1"></i> COMPARTIR UBICACIÓN
                 </button>
-                <button type="button" onclick="attachSamplePhoto('private')" class="brutal-btn-dark px-2.5 py-1 text-[10px] mono-tag">
+                <button type="button" onclick="attachSamplePhoto('private')" class="brutal-btn-dark px-2.5 py-1.5 text-[11px] mono-tag">
                   <i class="fa-solid fa-camera mr-1"></i> FOTOS / VIDEOS
                 </button>
               </div>
@@ -1454,7 +1795,7 @@
                 type="text" 
                 id="private-chat-input"
                 placeholder="Escribe aquí, compa. Este espacio es de nuestro subgrupo..." 
-                class="flex-1 bg-[#111111] border-2 border-protest-border focus:border-protest-red px-4 py-2.5 text-sm text-protest-cream outline-none"
+                class="flex-1 theme-input border-2 focus:border-protest-red px-4 py-2.5 text-sm outline-none"
               />
               <button type="submit" class="brutal-btn-red px-6 py-2.5 text-xs mono-tag">
                 Enviar
@@ -1472,32 +1813,32 @@
        MODAL DE AUTORIZACIONES / PERMISOS ESTATALES
        ========================================== -->
   <div id="auth-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="brutal-card-static bg-[#181818] border-2 border-protest-red max-w-xl w-full p-6 space-y-4">
-      <div class="flex items-start justify-between border-b border-protest-border pb-3">
+    <div class="brutal-card-static border-2 border-protest-red max-w-xl w-full p-6 space-y-4">
+      <div class="flex items-start justify-between border-b theme-border pb-3">
         <div>
-          <span class="mono-tag text-[10px] text-protest-red font-bold">MÓDULO DE INFORME DE AUTORIZACIÓN</span>
-          <h3 class="poster-title text-2xl text-protest-cream">SOLICITUDES A LA DELEGACIÓN PRESIDENCIAL RM</h3>
+          <span class="mono-tag text-[11px] text-protest-red font-bold">MÓDULO DE INFORME DE AUTORIZACIÓN</span>
+          <h3 class="poster-title text-2xl theme-text">SOLICITUDES A LA DELEGACIÓN PRESIDENCIAL RM</h3>
         </div>
-        <button onclick="closeAuthModal()" class="text-protest-muted hover:text-white text-lg">
+        <button onclick="closeAuthModal()" class="theme-muted hover:text-protest-red text-xl">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div class="space-y-3 text-xs">
-        <div class="p-3 bg-[#121212] border-l-4 border-green-500 flex items-center justify-between">
+        <div class="p-3 theme-panel-deep border-l-4 border-green-500 flex items-center justify-between gap-2">
           <div>
-            <p class="font-bold text-sm text-protest-cream">Marcha por la Vivienda Digna (14 Nov)</p>
-            <p class="mono-tag text-[11px] text-protest-muted">Trazado: Plaza Baquedano → Metro Los Héroes · 347 inscritos</p>
+            <p class="font-bold text-sm theme-text">Marcha por la Vivienda Digna (14 Nov)</p>
+            <p class="mono-tag text-xs theme-muted">Trazado: Plaza Baquedano → Metro Los Héroes · 347 inscritos</p>
           </div>
-          <span class="mono-tag bg-green-900/40 text-green-400 border border-green-500/40 px-2 py-1 font-bold">
+          <span class="mono-tag bg-green-900/30 text-green-400 border border-green-500/50 px-2 py-1 font-bold shrink-0">
             INFORME ENVIADO ✓
           </span>
         </div>
-        <div class="p-3 bg-[#121212] border-l-4 border-protest-yellow flex items-center justify-between">
+        <div class="p-3 theme-panel-deep border-l-4 border-yellow-500 flex items-center justify-between gap-2">
           <div>
-            <p class="font-bold text-sm text-protest-cream">Por una Educación Pública y Digna (07 Nov)</p>
-            <p class="mono-tag text-[11px] text-protest-muted">Trazado: Plaza Baquedano · Providencia</p>
+            <p class="font-bold text-sm theme-text">Por una Educación Pública y Digna (07 Nov)</p>
+            <p class="mono-tag text-xs theme-muted">Trazado: Plaza Baquedano · Providencia</p>
           </div>
-          <span class="mono-tag bg-yellow-900/40 text-protest-yellow border border-protest-yellow/40 px-2 py-1 font-bold">
+          <span class="mono-tag bg-yellow-900/30 text-protest-yellow border border-yellow-500/50 px-2 py-1 font-bold shrink-0">
             EN REVISIÓN
           </span>
         </div>
@@ -1517,20 +1858,20 @@
        MODAL DE INVITAR A SUBGRUPO PRIVADO
        ========================================== -->
   <div id="invite-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="brutal-card-static bg-[#181818] border-2 border-protest-red max-w-md w-full p-6 space-y-4">
-      <div class="flex items-start justify-between border-b border-protest-border pb-3">
+    <div class="brutal-card-static border-2 border-protest-red max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start justify-between border-b theme-border pb-3">
         <div>
-          <span class="mono-tag text-[10px] text-protest-yellow font-bold">🔒 CANAL ENCRIPTADO POR INVITACIÓN</span>
-          <h3 class="poster-title text-2xl text-protest-cream">INVITAR A SECTOR NORTE</h3>
+          <span class="mono-tag text-[11px] text-protest-yellow font-bold">🔒 CANAL ENCRIPTADO POR INVITACIÓN</span>
+          <h3 class="poster-title text-2xl theme-text">INVITAR A SECTOR NORTE</h3>
         </div>
-        <button onclick="closeInviteModal()" class="text-protest-muted hover:text-white text-lg">
+        <button onclick="closeInviteModal()" class="theme-muted hover:text-protest-red text-xl">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <p class="text-xs text-protest-muted">
-        Comparte este código único solo con compañeros de confianza de tu barrio o asamblea territorial:
+      <p class="text-sm theme-muted">
+        Comparte este código único solo con compañeros de confianza de tu barrio o sindicato:
       </p>
-      <div class="p-3 bg-black border border-protest-red mono-tag text-center text-sm font-bold text-protest-cream tracking-widest">
+      <div class="p-3 theme-panel-deep border-2 border-protest-red mono-tag text-center text-base font-bold theme-text tracking-widest">
         NORTE-BAQUEDANO-849
       </div>
       <div class="flex justify-end gap-2">
@@ -1542,9 +1883,9 @@
   </div>
 
   <!-- ==========================================
-       NOTIFICACIÓN TOAST (SIN USAR ALERT)
+       NOTIFICACIÓN TOAST
        ========================================== -->
-  <div id="toast-box" class="fixed top-5 right-5 z-50 hidden bg-[#181818] border-2 border-protest-red text-protest-cream px-4 py-3 shadow-[4px_4px_0px_#000] max-w-sm">
+  <div id="toast-box" class="fixed top-16 right-5 z-50 hidden theme-panel border-2 border-protest-red theme-text px-4 py-3 shadow-[4px_4px_0px_#000] max-w-sm">
     <div class="flex items-center gap-3">
       <i class="fa-solid fa-bullhorn text-protest-red"></i>
       <p id="toast-text" class="mono-tag text-xs font-bold"></p>
@@ -1552,36 +1893,71 @@
   </div>
 
   <!-- ==========================================
-       BARRA FLOTANTE DE NAVEGACIÓN RÁPIDA (PARA TU VIDEO)
-       Se puede ocultar con 1 clic en la "X"
+       BARRA FLOTANTE DE NAVEGACIÓN RÁPIDA (PARA GRABAR EL VIDEO DE 1 MIN)
+       Haz clic en "✕" para ocultarla antes de grabar
        ========================================== -->
-  <div id="video-helper-bar" class="fixed bottom-3 right-3 z-40 bg-black/95 border-2 border-protest-red p-2 shadow-lg flex items-center gap-1.5 text-[11px] mono-tag">
-    <span class="text-protest-red font-bold px-1.5 hidden sm:inline">VISTAS FIGMA:</span>
+  <div id="video-helper-bar" class="fixed bottom-3 right-3 z-40 bg-black/95 border-2 border-protest-red p-2 shadow-xl flex items-center gap-1.5 text-[11px] mono-tag text-white">
+    <span class="text-protest-red font-bold px-1.5 hidden sm:inline">VISTAS v2.0:</span>
     <button onclick="switchView('inicio')" id="quick-inicio" class="px-2 py-1 bg-protest-red text-white font-bold">1. Inicio</button>
-    <button onclick="switchView('mismarchas')" id="quick-mismarchas" class="px-2 py-1 bg-[#222] text-protest-cream hover:bg-protest-red">2. Mis Marchas</button>
-    <button onclick="switchView('detalle')" id="quick-detalle" class="px-2 py-1 bg-[#222] text-protest-cream hover:bg-protest-red">3. Info Marcha</button>
-    <button onclick="switchView('chatgrupal')" id="quick-chatgrupal" class="px-2 py-1 bg-[#222] text-protest-cream hover:bg-protest-red">4. Chat Grupal</button>
-    <button onclick="switchView('chatprivado')" id="quick-chatprivado" class="px-2 py-1 bg-[#222] text-protest-cream hover:bg-protest-red">5. Chat Privado</button>
-    <button onclick="document.getElementById('video-helper-bar').style.display='none'" title="Ocultar barra para grabar" class="px-1.5 py-1 text-protest-muted hover:text-white">✕</button>
+    <button onclick="switchView('mismarchas')" id="quick-mismarchas" class="px-2 py-1 bg-[#222] text-white hover:bg-protest-red">2. Mis Marchas</button>
+    <button onclick="switchView('detalle')" id="quick-detalle" class="px-2 py-1 bg-[#222] text-white hover:bg-protest-red">3. Info Marcha</button>
+    <button onclick="switchView('chatgrupal')" id="quick-chatgrupal" class="px-2 py-1 bg-[#222] text-white hover:bg-protest-red">4. Chat Grupal</button>
+    <button onclick="switchView('chatprivado')" id="quick-chatprivado" class="px-2 py-1 bg-[#222] text-white hover:bg-protest-red">5. Subgrupo</button>
+    <button onclick="document.getElementById('video-helper-bar').style.display='none'" title="Ocultar barra para grabar" class="px-1.5 py-1 text-gray-400 hover:text-white">✕</button>
   </div>
 
   <!-- ==========================================
        LÓGICA JAVASCRIPT DE NAVEGACIÓN E INTERACCIÓN
        ========================================== -->
   <script>
-    let currentChatIdentity = 'cuenta'; // 'cuenta' o 'anonimo'
+    let currentChatIdentity = 'cuenta';
     let currentEnrolledCount = 347;
+    let currentView = 'inicio';
+    let viewHistory = [];
+    let isLightMode = false;
 
     const breadcrumbs = {
-      inicio: 'MI COMUNIDAD / <span class="text-protest-cream">INICIO</span>',
-      mismarchas: 'TU ESPACIO / <span class="text-protest-cream">MIS MARCHAS</span>',
-      detalle: 'MI COMUNIDAD / CONVOCATORIAS / <span class="text-protest-cream">DETALLE DE LA MARCHA</span>',
-      chatgrupal: 'MI COMUNIDAD / CHATS / <span class="text-protest-cream">CHAT GRUPAL</span>',
+      inicio: 'MI COMUNIDAD / <span class="theme-text">INICIO</span>',
+      mismarchas: 'TU ESPACIO / <span class="theme-text">MIS MARCHAS</span>',
+      detalle: 'MI COMUNIDAD / CONVOCATORIAS / <span class="theme-text">DETALLE DE LA MARCHA</span>',
+      chatgrupal: 'MI COMUNIDAD / CHATS / <span class="theme-text">CHAT GRUPAL</span>',
       chatprivado: 'MI COMUNIDAD / CHATS / <span class="text-protest-red">SUBGRUPO PRIVADO</span>'
     };
 
-    // Cambia entre las 5 vistas principales de los PDFs
-    function switchView(viewKey) {
+    const categoryMeta = {
+      vivienda: { cls: 'cat-vivienda', icon: 'fa-house' },
+      educacion: { cls: 'cat-educacion', icon: 'fa-graduation-cap' },
+      medioambiente: { cls: 'cat-medioambiente', icon: 'fa-leaf' },
+      derechos: { cls: 'cat-derechos', icon: 'fa-scale-balanced' },
+      movilidad: { cls: 'cat-movilidad', icon: 'fa-bicycle' }
+    };
+
+    // MEJORA 1: Alternar Modo Claro / Modo Oscuro
+    function toggleTheme() {
+      isLightMode = !isLightMode;
+      document.body.classList.toggle('light-mode', isLightMode);
+
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+      if (isLightMode) {
+        icon.className = 'fa-solid fa-moon text-indigo-700';
+        label.textContent = 'MODO OSCURO';
+        showToast('Modo Claro de alto contraste activado');
+      } else {
+        icon.className = 'fa-solid fa-sun text-yellow-400';
+        label.textContent = 'MODO CLARO';
+        showToast('Modo Oscuro activado');
+      }
+    }
+
+    // Cambia entre las 5 vistas manteniendo historial real (MEJORA 3)
+    function switchView(viewKey, fromBack = false) {
+      if (!fromBack && currentView && currentView !== viewKey) {
+        viewHistory.push(currentView);
+        if (viewHistory.length > 20) viewHistory.shift();
+      }
+      currentView = viewKey;
+
       const views = ['inicio', 'mismarchas', 'detalle', 'chatgrupal', 'chatprivado'];
       views.forEach(v => {
         const section = document.getElementById('view-' + v);
@@ -1589,18 +1965,31 @@
 
         const quickBtn = document.getElementById('quick-' + v);
         if (quickBtn) {
-          quickBtn.className = 'px-2 py-1 bg-[#222] text-protest-cream hover:bg-protest-red';
+          quickBtn.className = 'px-2 py-1 bg-[#222] text-white hover:bg-protest-red';
         }
       });
 
-      // Mostrar vista seleccionada
       const target = document.getElementById('view-' + viewKey);
       if (target) target.classList.remove('hidden');
 
-      // Actualizar botón rápido inferior
       const activeQuick = document.getElementById('quick-' + viewKey);
       if (activeQuick) {
         activeQuick.className = 'px-2 py-1 bg-protest-red text-white font-bold';
+      }
+
+      // Mostrar/Ocultar botones fijos "Volver atrás" e "Inicio" en cabecera superior
+      const fixedBack = document.getElementById('fixed-back-btn');
+      const fixedHome = document.getElementById('fixed-home-btn');
+      if (viewKey === 'inicio') {
+        fixedBack.classList.add('hidden');
+        fixedBack.classList.remove('flex');
+        fixedHome.classList.add('hidden');
+        fixedHome.classList.remove('flex');
+      } else {
+        fixedBack.classList.remove('hidden');
+        fixedBack.classList.add('flex');
+        fixedHome.classList.remove('hidden');
+        fixedHome.classList.add('flex');
       }
 
       // Actualizar menú lateral activo
@@ -1610,7 +1999,7 @@
         mismarchas: 'nav-mismarchas',
         detalle: 'nav-detalle',
         chatgrupal: 'nav-chatgrupal',
-        chatprivado: 'nav-chatgrupal'
+        chatprivado: 'nav-chatprivado'
       };
       const activeNav = document.getElementById(navMap[viewKey]);
       if (activeNav) activeNav.classList.add('active');
@@ -1621,10 +2010,39 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Abre la vista 3 (Detalle de la Marcha) con datos dinámicos
-    function openEventDetail(title, category, location, dateStr, count) {
+    // MEJORA 3: Regresar a la pantalla anterior sin perderse
+    function goBack() {
+      if (viewHistory.length > 0) {
+        const prev = viewHistory.pop();
+        switchView(prev, true);
+      } else {
+        switchView('inicio', true);
+      }
+    }
+
+    // MEJORA 2: Filtrar tarjetas de Inicio por categoría de color
+    function filterCategory(catKey, btnEl) {
+      document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active-filter'));
+      if (btnEl) btnEl.classList.add('active-filter');
+
+      const cards = document.querySelectorAll('#inicio-events-grid article');
+      cards.forEach(card => {
+        if (catKey === 'all' || card.dataset.category === catKey) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Abre la vista 3 (Detalle de la Marcha) con categoría coloreada
+    function openEventDetail(title, categoryLabel, categoryKey, location, dateStr, count) {
       document.getElementById('detail-title').textContent = title;
-      document.getElementById('detail-category').textContent = category;
+      const catBadge = document.getElementById('detail-category');
+      const meta = categoryMeta[categoryKey] || categoryMeta.vivienda;
+      catBadge.className = `mono-tag text-xs ${meta.cls} px-3 py-1 font-bold`;
+      catBadge.innerHTML = `<i class="fa-solid ${meta.icon} mr-1"></i>${escapeHTML(categoryLabel)}`;
+
       document.getElementById('detail-location').textContent = location;
       document.getElementById('detail-date').textContent = dateStr;
       currentEnrolledCount = count;
@@ -1643,11 +2061,11 @@
       if (mode === 'anonimo') {
         currentChatIdentity = 'anonimo';
         updateIdentityUI();
-        showToast('¡Inscrito en modo ANÓNIMO! Tu identidad está protegida. Entrando al Chat Grupal...');
+        showToast('¡Inscrito en modo ANÓNIMO! Tu identidad está protegida. Entrando al Chat...');
       } else {
         currentChatIdentity = 'cuenta';
         updateIdentityUI();
-        showToast('¡Te sumaste con tu cuenta (Camila Morales)! Entrando al Chat Grupal...');
+        showToast('¡Te sumaste con tu cuenta (Camila Morales)! Entrando al Chat...');
       }
 
       setTimeout(() => {
@@ -1663,7 +2081,7 @@
       switchView('chatgrupal');
     }
 
-    // Filtro de pestañas en "Mis Marchas" (Próximas vs Finalizadas)
+    // Filtro de pestañas en "Mis Marchas"
     function filterMyMarches(tab) {
       const gridProximas = document.getElementById('mismarchas-proximas-grid');
       const gridFinalizadas = document.getElementById('mismarchas-finalizadas-grid');
@@ -1685,7 +2103,7 @@
       }
     }
 
-    // Alternar entre escribir como "Camila Morales" o "Anónimo" en el chat grupal
+    // Alternar identidad en el chat grupal
     function toggleChatIdentity() {
       currentChatIdentity = currentChatIdentity === 'cuenta' ? 'anonimo' : 'cuenta';
       updateIdentityUI();
@@ -1715,16 +2133,16 @@
 
       const authorLabel = currentChatIdentity === 'anonimo' ? 'Participante Anónimo #89 (Tú)' : 'Camila Morales - Tú';
       const avatarBadge = currentChatIdentity === 'anonimo' ? '<i class="fa-solid fa-user-secret"></i>' : 'CM';
-      const avatarBg = currentChatIdentity === 'anonimo' ? 'bg-[#252525] text-protest-yellow border-protest-yellow' : 'bg-protest-red text-white border-white';
+      const avatarBg = currentChatIdentity === 'anonimo' ? 'theme-panel-deep text-protest-yellow border-yellow-500' : 'bg-protest-red text-white border-white';
 
       const msgHTML = `
         <div class="flex items-start justify-end gap-3 view-section">
-          <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-xl">
+          <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-xl">
             <div class="flex items-center justify-between gap-4 mb-1">
-              <span class="font-bold text-xs text-protest-red">${authorLabel}</span>
-              <span class="mono-tag text-[10px] text-protest-muted">${timeStr}</span>
+              <span class="font-bold text-sm text-protest-red">${authorLabel}</span>
+              <span class="mono-tag text-xs theme-muted">${timeStr}</span>
             </div>
-            <p class="text-sm text-protest-cream">${escapeHTML(text)}</p>
+            <p class="text-sm theme-text">${escapeHTML(text)}</p>
           </div>
           <div class="w-9 h-9 ${avatarBg} font-bold mono-tag text-xs flex items-center justify-center border shrink-0">
             ${avatarBadge}
@@ -1750,12 +2168,12 @@
 
       const msgHTML = `
         <div class="flex items-start justify-end gap-3 view-section">
-          <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-xl">
+          <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-xl">
             <div class="flex items-center justify-between gap-4 mb-1">
-              <span class="font-bold text-xs text-protest-red">Camila Morales - Tú</span>
-              <span class="mono-tag text-[10px] text-protest-muted">${timeStr}</span>
+              <span class="font-bold text-sm text-protest-red">Camila Morales - Tú</span>
+              <span class="mono-tag text-xs theme-muted">${timeStr}</span>
             </div>
-            <p class="text-sm text-protest-cream">${escapeHTML(text)}</p>
+            <p class="text-sm theme-text">${escapeHTML(text)}</p>
           </div>
           <div class="w-9 h-9 bg-protest-red text-white font-bold mono-tag text-xs flex items-center justify-center border border-white shrink-0">
             CM
@@ -1768,18 +2186,18 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    // Simular compartir ubicación en vivo en el Subgrupo Privado
+    // Compartir ubicación en vivo en Subgrupo Privado
     function shareLiveLocationInSubgroup() {
       const container = document.getElementById('private-chat-messages');
       const msgHTML = `
         <div class="flex items-start justify-end gap-3 view-section">
-          <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-xl">
+          <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-xl">
             <div class="flex items-center justify-between gap-4 mb-1">
-              <span class="font-bold text-xs text-protest-red">Camila Morales - Tú</span>
-              <span class="mono-tag text-[10px] text-protest-muted">Ahora</span>
+              <span class="font-bold text-sm text-protest-red">Camila Morales - Tú</span>
+              <span class="mono-tag text-xs theme-muted">Ahora</span>
             </div>
-            <div class="bg-black/70 border border-protest-red px-3 py-2 flex items-center justify-between gap-3">
-              <span class="mono-tag text-[11px] text-protest-cream font-bold">
+            <div class="theme-panel-deep border border-protest-red px-3 py-2 flex items-center justify-between gap-3">
+              <span class="mono-tag text-xs theme-text font-bold">
                 📍 Ubicación actualizada: Av. Pío Nono / Puente Pío Nono (A 200m del lienzo)
               </span>
               <span class="mono-tag text-[10px] bg-protest-red text-white px-2 py-0.5 font-bold">EN VIVO</span>
@@ -1795,20 +2213,20 @@
       showToast('Ubicación en vivo actualizada para tu subgrupo');
     }
 
-    // Simular adjuntar foto en el chat
+    // Adjuntar foto de muestra en el chat
     function attachSamplePhoto(targetChat) {
       const containerId = targetChat === 'group' ? 'group-chat-messages' : 'private-chat-messages';
       const container = document.getElementById(containerId);
       const html = `
         <div class="flex items-start justify-end gap-3 view-section">
-          <div class="bg-[#291616] border-2 border-protest-red p-3.5 max-w-md">
+          <div class="theme-msg-self border-2 border-protest-red p-3.5 max-w-md">
             <div class="flex items-center justify-between gap-4 mb-1.5">
-              <span class="font-bold text-xs text-protest-red">Camila Morales - Tú</span>
-              <span class="mono-tag text-[10px] text-protest-muted">Ahora</span>
+              <span class="font-bold text-sm text-protest-red">Camila Morales - Tú</span>
+              <span class="mono-tag text-xs theme-muted">Ahora</span>
             </div>
-            <div class="p-3 bg-black border border-protest-red text-center">
+            <div class="p-3 theme-panel-deep border border-protest-red text-center">
               <i class="fa-solid fa-image text-protest-red text-xl mb-1"></i>
-              <p class="mono-tag text-[11px] text-protest-cream font-bold">FOTO ADJUNTA: Columna saliendo desde Metro Baquedano.jpg</p>
+              <p class="mono-tag text-xs theme-text font-bold">FOTO ADJUNTA: Columna saliendo desde Metro Baquedano.jpg</p>
             </div>
           </div>
           <div class="w-9 h-9 bg-protest-red text-white font-bold mono-tag text-xs flex items-center justify-center border border-white shrink-0">
